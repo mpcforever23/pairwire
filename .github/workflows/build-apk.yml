@@ -29,7 +29,7 @@ jobs:
       - name: Create the Android project
         run: |
           npx cap add android
-          npx @capacitor/assets generate --android --iconBackgroundColor '#07080b' --splashBackgroundColor '#07080b' || echo "Icon step skipped"
+          npx @capacitor/assets generate --android --iconBackgroundColor '#04342C' --splashBackgroundColor '#FBF7EF' || echo "Icon step skipped"
           python3 android-res/patch_android.py
 
       - name: Sync web app into Android

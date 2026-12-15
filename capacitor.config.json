@@ -2,11 +2,18 @@
   "appId": "com.darkengine.app",
   "appName": "DarkEngine",
   "webDir": "www",
-  "backgroundColor": "#07080b",
-  "android": { "backgroundColor": "#07080b" },
+  "backgroundColor": "#FBF7EF",
+  "android": {
+    "backgroundColor": "#FBF7EF"
+  },
   "plugins": {
-    "CapacitorHttp": { "enabled": true },
-    "LocalNotifications": { "smallIcon": "ic_stat_de", "iconColor": "#FF6A1A" },
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_de",
+      "iconColor": "#EF9F27"
+    },
     "BackgroundRunner": {
       "label": "com.darkengine.app.check",
       "src": "runners/background.js",

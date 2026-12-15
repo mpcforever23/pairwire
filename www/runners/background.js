@@ -1,6 +1,7 @@
 // DarkEngine background check. Android runs this about every 15 minutes while the app is closed.
-// It reads the linked accounts from Firestore and posts an alert for each new DarkVision V3.0 trade
-// and for news that is about to be released. Each event gets a fresh context, so state lives in CapacitorKV.
+// It reads the linked accounts from Firestore, posts an alert for each new DarkEngine V2.0 trade,
+// and schedules each news prediction for 10 minutes before its release (re-scheduled if the call changes).
+// Each event gets a fresh context, so state lives in CapacitorKV.
 
 const RECENT_MS = 6 * 3600 * 1000;
 const CHANNEL = "de_alerts";
@@ -13,6 +14,7 @@ function kvSet(k, v) { CapacitorKV.set(k, JSON.stringify(v)); }
 function pad(n) { return (n < 10 ? "0" : "") + n; }
 function timeIn(sec, tz) { const d = new Date((sec + tz * 3600) * 1000); return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); }
 function digits(x) { const s = String(x).split(".")[1]; return s ? s.length : 2; }
+function left(ms) { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? m + " min" : Math.floor(m / 60) + "h " + (m % 60) + "m"; }
 
 async function idToken(auth) {
   const r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + auth.apiKey, {
@@ -28,8 +30,7 @@ async function idToken(auth) {
 async function check() {
   const auth = kvGet("auth", null);
   if (!auth || !auth.uid || !auth.refreshToken) return;
-  const prefs = auth.prefs || { trades: true, news: true, lead: 15 };
-  const lead = Number(prefs.lead) || 15;
+  const prefs = Object.assign({ trades: true, news: true, preds: true }, auth.prefs || {});
   const tok = await idToken(auth);
   const r = await fetch("https://firestore.googleapis.com/v1/projects/" + auth.project + "/databases/(default)/documents/users/" + auth.uid + "/accounts?pageSize=50", {
     method: "GET", headers: { Authorization: "Bearer " + tok },
@@ -37,6 +38,7 @@ async function check() {
   const j = await r.json();
   const docs = (j && j.documents) || [];
   const seen = new Set(kvGet("seen", []));
+  const sched = kvGet("sched", {});
   const first = !kvGet("init", false);
   const now = Date.now();
   const out = [];
@@ -44,6 +46,8 @@ async function check() {
     let acc;
     try { acc = JSON.parse(docs[i].fields.json.stringValue); } catch (e) { continue; }
     const tz = acc.pnl && isFinite(acc.pnl.tz) ? Number(acc.pnl.tz) : 3;
+    const lbl = tz === 3 ? " EAT" : "";
+    const lead = ((acc.engine && acc.engine.predMin) || 10) * 60000;
     const pos = acc.positions || [];
     for (let k = 0; k < pos.length; k++) {
       const p = pos[k];
@@ -53,24 +57,33 @@ async function check() {
       seen.add(id);
       if (first || prefs.trades === false || !p.t || now - p.t * 1000 > RECENT_MS) continue;
       const d = digits(p.open), f = v => v ? Number(v).toFixed(d) : "none";
-      out.push({ id, title: "DarkVision " + (p.side === "buy" ? "BUY" : "SELL") + " " + p.sym,
-        body: Number(p.vol).toFixed(2) + " lots at " + f(p.open) + " · SL " + f(p.sl) + " · TP " + f(p.tp),
+      out.push({ id, title: "DarkEngine " + (p.side === "buy" ? "BUY" : "SELL") + " " + p.sym,
+        body: Number(p.vol).toFixed(2) + " lots at " + f(p.open) + " · SL " + f(p.sl) + " · TP " + f(p.tp) + (p.strat ? " · " + p.strat : ""),
         channelId: CHANNEL, smallIcon: ICON, autoCancel: true });
     }
-    if (prefs.news === false) continue;
     const news = acc.news || [];
     for (let k = 0; k < news.length; k++) {
       const n = news[k], t = n.t * 1000;
+      if (t <= now) continue;
       const id = hid("news:" + n.t + ":" + n.cur + ":" + n.name);
-      if (seen.has(id) || t <= now || now < t - lead * 60000) continue;
-      seen.add(id);
-      const mins = Math.max(1, Math.round((t - now) / 60000));
-      out.push({ id, title: n.cur + " news in " + mins + " min",
-        body: n.name + " at " + timeIn(n.t, tz) + (tz === 3 ? " EAT" : "") + ". DarkEngine pauses new " + n.cur + " trades around it.",
-        channelId: CHANNEL, smallIcon: ICON, autoCancel: true });
+      let title = "", body = "";
+      if (n.pr && prefs.preds !== false) {
+        title = n.cur + " " + n.name + ": " + n.pr.sym + " " + n.pr.side;
+        body = "Release at " + timeIn(n.t, tz) + lbl + (n.pr.conf >= 0 ? " (" + n.pr.conf + "% right before)" : "") + ". " + (n.pr.why || "");
+      } else if (n.filt && prefs.news !== false) {
+        title = n.cur + " news in " + left(Math.min(lead, t - now));
+        body = n.name + " at " + timeIn(n.t, tz) + lbl + ". DarkEngine pauses new USD trades around it.";
+      } else continue;
+      if (sched[id] === title) continue;                // already scheduled with this call
+      const at = t - lead;
+      if (at > now) out.push({ id, title, body, scheduleAt: new Date(at), channelId: CHANNEL, smallIcon: ICON, autoCancel: true });
+      else if (!seen.has(id)) out.push({ id, title, body, channelId: CHANNEL, smallIcon: ICON, autoCancel: true });
+      sched[id] = title; seen.add(id);
     }
   }
-  if (out.length) CapacitorNotifications.schedule(out.slice(0, 8));
+  if (out.length) CapacitorNotifications.schedule(out.slice(0, 12));
+  for (const k of Object.keys(sched).slice(0, -300)) delete sched[k];
+  kvSet("sched", sched);
   kvSet("seen", Array.from(seen).slice(-600));
   kvSet("init", true);
 }
@@ -100,6 +113,7 @@ addEventListener("markSeen", (resolve, reject, args) => {
     const ids = (args && args.ids) || [];
     for (let i = 0; i < ids.length; i++) seen.add(Number(ids[i]));
     kvSet("seen", Array.from(seen).slice(-600));
+    if (args && args.sched) kvSet("sched", Object.assign(kvGet("sched", {}), args.sched));
     kvSet("init", true);
   } catch (e) {}
   resolve();
