@@ -5,6 +5,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -48,3 +51,10 @@ jobs:
         with:
           name: DarkEngine-APK
           path: DarkEngine.apk
+
+      - name: Publish the APK as a direct download (latest release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest DarkEngine.apk --title "DarkEngine app (latest)" --notes "Tap DarkEngine.apk below to download and install. Built from ${GITHUB_SHA::7}." --latest
