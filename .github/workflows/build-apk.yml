@@ -23,6 +23,12 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Use the fixed signing key (so every update installs over the last one)
+        env:
+          KS: ${{ secrets.APP_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then mkdir -p ~/.android && echo "$KS" | base64 -d > ~/.android/debug.keystore && echo "fixed key in use"; else echo "no fixed key yet - this build gets a new key"; fi
+
       - name: Install
         run: |
           npm install
