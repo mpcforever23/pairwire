@@ -350,7 +350,7 @@ function pushAuth() {
   if (!A.user || A.sample) return runner("clearAuth");
   return runner("saveAuth", { apiKey: FB.apiKey, project: FB.project, uid: A.user.uid, refreshToken: A.user.refreshToken, prefs: NOTIF.prefs });
 }
-const DECO = { channelId: "de_alerts", smallIcon: "ic_stat_de", iconColor: "#EF9F27", autoCancel: true };
+const DECO = { channelId: "de_alerts", smallIcon: "ic_stat_de", iconColor: "#F0997B", autoCancel: true };
 async function postNow(list) {
   if (!list.length || !isNative() || NOTIF.perm !== "granted") return;
   try { await nat("LocalNotifications", "schedule", { notifications: list.map(n => ({ ...DECO, ...n })) }); } catch (e) {}
