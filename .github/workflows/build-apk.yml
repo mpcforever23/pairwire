@@ -23,12 +23,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Use the fixed signing key (so every update installs over the last one)
-        env:
-          KS: ${{ secrets.APP_KEYSTORE_B64 }}
-        run: |
-          if [ -n "$KS" ]; then mkdir -p ~/.android && echo "$KS" | base64 -d > ~/.android/debug.keystore && echo "fixed key in use"; else echo "no fixed key yet - this build gets a new key"; fi
-
       - name: Install
         run: |
           npm install
@@ -44,6 +38,31 @@ jobs:
       - name: Sync web app into Android
         run: npx cap sync android
 
+      - name: Sign every build with the fixed DarkEngine key
+        env:
+          KS: ${{ secrets.APP_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS" ]; then echo "APP_KEYSTORE_B64 secret is missing"; exit 1; fi
+          echo "$KS" | base64 -d > android/app/darkengine.keystore
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  darkengine {
+                      storeFile file('darkengine.keystore')
+                      storePassword 'android'
+                      keyAlias 'androiddebugkey'
+                      keyPassword 'android'
+                  }
+              }
+              buildTypes {
+                  debug { signingConfig signingConfigs.darkengine }
+                  release { signingConfig signingConfigs.darkengine }
+              }
+          }
+          GRADLE
+
+
       - name: Build APK
         working-directory: android
         run: |
@@ -52,6 +71,11 @@ jobs:
 
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk DarkEngine.apk
+
+      - name: Check the signing key
+        run: |
+          keytool -printcert -jarfile DarkEngine.apk | grep -m1 "Owner"
+          keytool -printcert -jarfile DarkEngine.apk | grep -q "CN=DarkEngine" || { echo "APK is not signed with the DarkEngine key"; exit 1; }
 
       - uses: actions/upload-artifact@v4
         with:
