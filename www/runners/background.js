@@ -30,7 +30,7 @@ async function idToken(auth) {
 async function check() {
   const auth = kvGet("auth", null);
   if (!auth || !auth.uid || !auth.refreshToken) return;
-  const prefs = Object.assign({ trades: true, news: true, preds: true }, auth.prefs || {});
+  const prefs = Object.assign({ trades: true, news: true, preds: true, errors: true }, auth.prefs || {});
   const tok = await idToken(auth);
   const r = await fetch("https://firestore.googleapis.com/v1/projects/" + auth.project + "/databases/(default)/documents/users/" + auth.uid + "/accounts?pageSize=50", {
     method: "GET", headers: { Authorization: "Bearer " + tok },
@@ -60,6 +60,27 @@ async function check() {
       out.push({ id, title: "DarkEngine " + (p.side === "buy" ? "BUY" : "SELL") + " " + p.sym,
         body: Number(p.vol).toFixed(2) + " lots at " + f(p.open) + " · SL " + f(p.sl) + " · TP " + f(p.tp) + (p.strat ? " · " + p.strat : ""),
         channelId: CHANNEL, smallIcon: ICON, autoCancel: true });
+    }
+    // rejected trades, broker disconnects, Algo Trading off (sent by the EA)
+    const evs = acc.events || [];
+    for (let k = 0; k < evs.length; k++) {
+      const ev = evs[k];
+      if (["rej", "disc", "algo", "conn", "lic"].indexOf(ev.k) < 0) continue;
+      const id = hid("ev:" + acc.login + ":" + ev.t + ":" + ev.txt);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if (first || prefs.errors === false || now - ev.t * 1000 > RECENT_MS) continue;
+      const title = ev.k === "rej" ? "Trade rejected" + (ev.sym ? ": " + ev.sym : "") : ev.k === "conn" ? "DarkEngine: back to normal" : "DarkEngine: " + (ev.k === "disc" ? "broker disconnected" : ev.k === "lic" ? "licence" : "Algo Trading off");
+      out.push({ id, title, body: ev.txt, channelId: CHANNEL, smallIcon: ICON, autoCancel: true });
+    }
+    // the EA stopped sending (MT5 or VPS closed)
+    const offKey = "off:" + acc.login, off = acc.updated && now - acc.updated * 1000 > 15 * 60000, wasOff = kvGet(offKey, false);
+    if (acc.updated && !!off !== !!wasOff) {
+      kvSet(offKey, !!off);
+      if (!first && prefs.errors !== false)
+        out.push({ id: hid(offKey + ":" + (off ? acc.updated : now)), title: off ? "EA offline for " + left(now - acc.updated * 1000) : "EA back online",
+          body: off ? "Nothing from " + acc.login + " since " + timeIn(acc.updated, tz) + lbl + ". Check the VPS and MT5." : acc.login + " is syncing again.",
+          channelId: CHANNEL, smallIcon: ICON, autoCancel: true });
     }
     const news = acc.news || [];
     for (let k = 0; k < news.length; k++) {

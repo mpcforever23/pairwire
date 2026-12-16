@@ -4,18 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DarkEngine</title>
-<meta name="theme-color" content="#04342C">
+<meta name="theme-color" content="#3A1230">
 <style>
 /* DarkEngine: warm cream ground, deep emerald engine, gold accent, teal for profit, coral for loss. */
-:root {
+/* Colour themes: Sunset is the default. Menu > Colours switches them. Profit stays green and loss stays red in every theme. */
+:root, [data-theme="sunset"] {
+  --bg: #FFF7F2; --card: #FFFFFF; --line: #F3D9D0; --line-2: #EBC3B6;
+  --ink: #3A1230; --ink-2: #5A3344; --muted: #8C5A66; --dim: #C9A3AE;
+  --em: #3A1230; --em-2: #5E2448; --em-3: #D85A30; --mint: #ED93B1; --mint-2: #ED93B1;
+  --gold: #F0997B; --gold-2: #F5C4B3; --gold-ink: #4A1B0C; --gold-soft: #FAECE7; --gold-txt: #993C1D;
+  --pos: #0F6E56; --pos-soft: #E1F5EE; --neg: #A32D2D; --neg-soft: #FCEBEB; --neg-2: #F09595;
+  --warn: #854F0B; --warn-soft: #FAEEDA; --warn-line: #EF9F27;
+  --blue-soft: #FBEAF0; --blue: #993556; --gray-soft: #F1EFE8; --gray: #5F5E5A;
+  --r: 16px;
+  --f: "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+}
+[data-theme="emerald"] {
   --bg: #FBF7EF; --card: #FFFFFF; --line: #EADFCB; --line-2: #DCCDB0;
   --ink: #04342C; --ink-2: #3D4A43; --muted: #8A7451; --dim: #B3A68C;
   --em: #04342C; --em-2: #085041; --em-3: #0F6E56; --mint: #9FE1CB; --mint-2: #5DCAA5;
   --gold: #EF9F27; --gold-2: #FAC775; --gold-ink: #412402; --gold-soft: #FAEEDA; --gold-txt: #854F0B;
-  --pos: #0F6E56; --pos-soft: #E1F5EE; --neg: #B5482A; --neg-soft: #FAECE7; --neg-2: #F0997B;
-  --blue-soft: #E6F1FB; --blue: #185FA5; --gray-soft: #F1EFE8; --gray: #5F5E5A;
-  --r: 16px;
-  --f: "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+  --blue-soft: #E6F1FB; --blue: #185FA5;
+}
+[data-theme="royal"] {
+  --bg: #F3F6FB; --card: #FFFFFF; --line: #DCE4F0; --line-2: #C5D3E8;
+  --ink: #0C2D5C; --ink-2: #2F4A6E; --muted: #5B6B85; --dim: #9AA8BF;
+  --em: #0C2D5C; --em-2: #1D4A8A; --em-3: #185FA5; --mint: #85B7EB; --mint-2: #85B7EB;
+  --gold: #EF9F27; --gold-2: #FAC775; --gold-ink: #412402; --gold-soft: #E6F1FB; --gold-txt: #185FA5;
+  --blue-soft: #E6F1FB; --blue: #185FA5;
+}
+[data-theme="lavender"] {
+  --bg: #F5F4FF; --card: #FFFFFF; --line: #E2DFF7; --line-2: #CECBF6;
+  --ink: #26215C; --ink-2: #3C3489; --muted: #6B6890; --dim: #AFA9EC;
+  --em: #26215C; --em-2: #3C3489; --em-3: #534AB7; --mint: #CECBF6; --mint-2: #AFA9EC;
+  --gold: #D4537E; --gold-2: #F4C0D1; --gold-ink: #4B1528; --gold-soft: #EEEDFE; --gold-txt: #534AB7;
+  --blue-soft: #E6F1FB; --blue: #185FA5;
+}
+[data-theme="midnight"] {
+  --bg: #12151C; --card: #1B2029; --line: #2A3140; --line-2: #3A4356;
+  --ink: #E8ECF2; --ink-2: #C3CAD6; --muted: #8D97A8; --dim: #5E6778;
+  --em: #0A0D12; --em-2: #1F2633; --em-3: #1D9E75; --mint: #9FE1CB; --mint-2: #5DCAA5;
+  --gold: #EF9F27; --gold-2: #FAC775; --gold-ink: #412402; --gold-soft: #2A2416; --gold-txt: #FAC775;
+  --pos: #5DCAA5; --pos-soft: #0E2E25; --neg: #F09595; --neg-soft: #3A1A1A; --neg-2: #F09595;
+  --warn: #FAC775; --warn-soft: #2E2413; --warn-line: #BA7517;
+  --blue-soft: #16243A; --blue: #85B7EB; --gray-soft: #262B35; --gray: #B4B2A9;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -51,14 +83,14 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; border: 0; b
 svg { display: block; }
 
 /* top bar */
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(251,247,239,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
 .logo { width: 36px; height: 36px; border-radius: 11px; background: var(--em); display: grid; place-items: center; flex: none; }
 .logo svg { width: 22px; height: 22px; }
 .brand b { display: block; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
 .brand span { font-size: 12px; color: var(--gold-txt); }
 .live { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); display: inline-block; margin-right: 5px; vertical-align: 1px; }
-.live.on { background: var(--mint-2); box-shadow: 0 0 0 3px rgba(93,202,165,.25); }
+.live.on { background: #1D9E75; box-shadow: 0 0 0 3px rgba(29,158,117,.25); }
 .live.off { background: var(--neg-2); }
 .iconbtn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--card); flex: none; }
 .iconbtn svg { width: 20px; height: 20px; }
@@ -76,7 +108,21 @@ svg { display: block; }
 .trio b { display: block; font-size: 15px; margin-top: 2px; }
 .engine { background: var(--em); color: #E1F5EE; border-radius: 18px; padding: 14px; }
 .engine .lb { color: var(--mint); }
-.gauge { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: center; margin: 6px 0 10px; }
+.speedo { display: block; width: 100%; max-width: 240px; height: auto; margin: 2px auto 0; }
+.status { border-radius: 14px; padding: 10px 12px; }
+.status.ok { background: var(--pos-soft); color: var(--pos); }
+.status.bad { background: var(--neg-soft); color: var(--neg); border: 1px solid var(--neg-2); }
+.status.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-line); }
+.status p { font-size: 13px; margin-top: 4px; }
+.lg { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; padding: 9px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.lg:last-child { border-bottom: 0; }
+.tag { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 6px; margin-right: 6px; font-family: var(--f); }
+.t-err { background: var(--neg-soft); color: var(--neg); } .t-warn { background: var(--warn-soft); color: var(--warn); }
+.t-ok { background: var(--pos-soft); color: var(--pos); } .t-info { background: var(--blue-soft); color: var(--blue); }
+.swatches { display: grid; gap: 8px; padding: 4px 10px 10px; }
+.swatch { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); text-align: left; }
+.swatch[aria-pressed="true"] { border: 2px solid var(--em-3); }
+.swatch i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
 .bar { height: 7px; border-radius: 6px; background: var(--em-2); overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--gold); border-radius: 6px; }
 .sw { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--em-3); font-size: 14px; }
@@ -88,6 +134,7 @@ svg { display: block; }
 .trade:last-child { border-bottom: 0; }
 .banner { border-radius: 14px; padding: 12px 14px; }
 .banner.bad { background: var(--neg-soft); color: var(--neg); }
+.call.buy, .call.sell { color: #fff; }
 
 /* scanner */
 .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -137,7 +184,7 @@ svg { display: block; }
 .switch input { width: 22px; height: 22px; accent-color: var(--em); flex: none; }
 ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; }
 .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
-.skel { height: 120px; border-radius: var(--r); background: linear-gradient(90deg, #F3ECDD, #FBF7EF, #F3ECDD); background-size: 200% 100%; animation: sk 1.4s infinite; }
+.skel { height: 120px; border-radius: var(--r); background: linear-gradient(90deg, var(--line), var(--bg), var(--line)); background-size: 200% 100%; animation: sk 1.4s infinite; }
 @keyframes sk { to { background-position: -200% 0; } }
 </style>
 </head>
@@ -169,9 +216,20 @@ ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14
    ===================================================================== */
 const FB = { apiKey: "AIzaSyBUsA_mZf0_wMqrL0sOzPrc5mhH4EksD90", project: "eagletracker-ca2ff", db: "https://firestore.googleapis.com" };
 const EA = "DarkEngine V2.0";
-const APP_VER = "5.0";
+const APP_VER = "5.1";
 const SUPPORT = "chokalamiles@gmail.com";
-const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="#FAC775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
+const THEMES = [
+  ["sunset", "Sunset", ["#3A1230", "#F0997B", "#FFF7F2"]], ["emerald", "Emerald and gold", ["#04342C", "#EF9F27", "#FBF7EF"]],
+  ["royal", "Royal blue", ["#0C2D5C", "#EF9F27", "#F3F6FB"]], ["lavender", "Lavender", ["#26215C", "#D4537E", "#F5F4FF"]],
+  ["midnight", "Midnight (dark)", ["#0A0D12", "#EF9F27", "#1B2029"]],
+];
+function applyTheme(id) {
+  const t = THEMES.find(x => x[0] === id) || THEMES[0];
+  document.documentElement.setAttribute("data-theme", t[0]);
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t[2][0]);
+  try { localStorage.setItem("de5:theme", JSON.stringify(t[0])); } catch (e) {}
+}
+const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = {
@@ -183,6 +241,7 @@ const A = {
   accounts: null, sel: store.get("acct", null), loadErr: "", sample: false, sig: "",
   page: (p => ["home", "scanner", "news", "alerts", "history"].includes(p) ? p : "home")(store.get("page", "home")),
   newsTab: store.get("newsTab", "cal"), hist: store.get("hist", "day"), q: "",
+  atab: store.get("atab", "alerts"), logf: "all",
   world: store.get("world", { items: [], t: 0 }), worldBusy: false, worldErr: "", pdfBusy: false, menu: null,
 };
 
@@ -266,7 +325,7 @@ function renderAuth() {
 
 /* ---------- notifications (in-app + Android tray) ---------- */
 const RUNNER = "com.darkengine.app.check";
-const NOTIF = { prefs: Object.assign({ trades: true, news: true, preds: true }, store.get("notif", {})), perm: "unknown", seen: new Set(store.get("seen", [])), sched: store.get("sched", {}) };
+const NOTIF = { prefs: Object.assign({ trades: true, news: true, preds: true, errors: true }, store.get("notif", {})), perm: "unknown", seen: new Set(store.get("seen", [])), sched: store.get("sched", {}) };
 const isNative = () => { const c = window.Capacitor; return !!(c && c.isNativePlatform && c.isNativePlatform()); };
 function nat(plugin, method, opts) { const c = window.Capacitor; return c.nativePromise ? c.nativePromise(plugin, method, opts || {}) : c.Plugins[plugin][method](opts || {}); }
 // same hash as runners/background.js, so the app and the background check never post the same alert twice
@@ -315,6 +374,19 @@ async function processAlerts(accs) {
         const d = (String(p.open).split(".")[1] || "").length || 2, f = v => v ? (+v).toFixed(d) : "none";
         post.push({ id, title: `DarkEngine ${p.side === "buy" ? "BUY" : "SELL"} ${p.sym}`, body: `${(+p.vol).toFixed(2)} lots at ${f(p.open)} · SL ${f(p.sl)} · TP ${f(p.tp)}${p.strat ? " · " + p.strat : ""}` });
       }
+    }
+    for (const ev of acc.events || []) {
+      if (!["rej", "disc", "algo", "conn", "lic"].includes(ev.k)) continue;
+      const id = hid("ev:" + acc.login + ":" + ev.t + ":" + ev.txt);
+      if (NOTIF.seen.has(id)) continue;
+      NOTIF.seen.add(id); marked.push(id);
+      if (!first && NOTIF.prefs.errors && now - ev.t * 1000 < 6 * 3600000)
+        post.push({ id, title: ev.k === "rej" ? "Trade rejected" + (ev.sym ? ": " + ev.sym : "") : ev.k === "conn" ? "DarkEngine: back to normal" : "DarkEngine: " + (ev.k === "disc" ? "broker disconnected" : ev.k === "lic" ? "licence" : "Algo Trading off"), body: ev.txt });
+    }
+    const off = now - (acc.updated || 0) * 1000 > 15 * 60000, offKey = "off:" + acc.login, wasOff = store.get(offKey, false);
+    if (NOTIF.prefs.errors && acc.updated && off !== wasOff) {
+      store.set(offKey, off);
+      if (!first) post.push({ id: hid(offKey + ":" + (off ? acc.updated : now)), title: off ? `EA offline for ${left(now - acc.updated * 1000)}` : "EA back online", body: off ? `Nothing from ${acc.login} since ${tzTime(acc.updated, tz)} ${tzLbl(tz)}. Check the VPS and MT5.` : `${acc.login} is syncing again.` });
     }
     for (const n of acc.news || []) {
       const t = n.t * 1000; if (t <= now) continue;
@@ -403,10 +475,14 @@ function sampleAccounts() {
     { t: nowS - 3600, k: "be", sym: "BTCUSD", txt: "Break-even set on sell BTCUSD - price is 50% of the way to TP" },
     { t: nowS - 7000, k: "skip", sym: "EURUSD", txt: "Skipped: total open risk would be 104.0% (max 100%)" },
     { t: nowS - 5 * 3600 - 600, k: "pred", sym: "XAUUSD", txt: "USD Core PPI m/m in 10 min: XAUUSD SELL (58%)" },
+    { t: nowS - 1200, k: "rej", sym: "XAUUSD", txt: "Buy XAUUSD 0.50 lot rejected (Phase C Test 2H): 10019 No money" },
+    { t: nowS - 9000, k: "disc", sym: "", txt: "Broker connection lost - no new trades until it reconnects" },
+    { t: nowS - 8880, k: "conn", sym: "", txt: "Broker reconnected" },
+    { t: nowS - 12 * 3600, k: "info", sym: "XAUUSD", txt: "DarkEngine V2.0 started: scanning 48 pairs on 2H + 4H" },
   ];
   return { "52001234": { v: 3, login: 52001234, server: "Exness-MT5Real8", broker: "Exness", name: "Sample account", currency: "USD", leverage: 500, demo: false,
     balance: +bal.toFixed(2), equity: +(bal + 131.55).toFixed(2), margin: 121.5, floating: 131.55, updated: nowS - 20, today,
-    pnl, days, news, scanner, events,
+    pnl, days, news, scanner, events, conn: { broker: true, algo: true, acct: true, ping: 48, since: nowS - 8880 },
     engine: { name: EA, tf: "2H", ovr: "4H", risk: 10, maxPos: 2, openRisk: 20, capSingle: 50, capTotal: 100, be: true, beFrac: 0.5, trail: false, strat: { test: true, lps: true, e: true }, news: true, predict: true, predMin: 10, predN: 31, predHit: 19, trade: true, expired: false, expiry: "", support: SUPPORT },
     positions: [{ id: 880001, t: nowS - 900, sym: "XAUUSD", side: "buy", vol: 0.1, open: 2641.2, sl: 2628.4, tp: 2667.8, pl: 96.4, strat: "Phase C Test 2H" }, { id: 880002, t: nowS - 7200, sym: "BTCUSD", side: "sell", vol: 0.02, open: 97310, sl: 97310, tp: 95100, pl: 35.15, strat: "LPSY 4H" }],
     deals: deals.slice(-60).reverse() } };
@@ -414,13 +490,20 @@ function sampleAccounts() {
 
 /* ---------- pieces ---------- */
 function gauge(risk) {
-  const v = Math.max(0, Math.min(50, +risk || 0)), P = x => { const a = Math.PI * x / 50; return [100 - 80 * Math.cos(a), 100 - 80 * Math.sin(a)]; };
-  const arc = (a, b, col) => { const [x1, y1] = P(a), [x2, y2] = P(b); return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A80 80 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="16" fill="none"/>`; };
-  const lab = [10, 20, 30, 40, 50].map(x => { const a = Math.PI * x / 50, r = 99; return `<text x="${(100 - r * Math.cos(a)).toFixed(1)}" y="${(104 - r * Math.sin(a)).toFixed(1)}" font-size="14" fill="#9FE1CB" text-anchor="middle">${x}</text>`; }).join("");
-  const [nx, ny] = (() => { const a = Math.PI * v / 50; return [100 - 62 * Math.cos(a), 100 - 62 * Math.sin(a)]; })();
-  return `<svg viewBox="-14 -14 228 126" width="132" height="73" role="img" aria-label="Risk level ${v}% of a 50% maximum">
-    ${arc(0, 10, "#5DCAA5")}${arc(10, 25, "#FAC775")}${arc(25, 50, "#F0997B")}${lab}
-    <line x1="100" y1="100" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="11" fill="#EF9F27"/></svg>`;
+  // car-style speedometer: 270 degree dial, 0 to 50 %, a tick every 5 %
+  const v = Math.max(0, Math.min(50, +risk || 0)), cx = 100, cy = 95, r = 72;
+  const pt = (x, rr) => { const t = (135 + x / 50 * 270) * Math.PI / 180; return [cx + rr * Math.cos(t), cy + rr * Math.sin(t)]; };
+  const arc = (a, b, col) => { const [x1, y1] = pt(a, r), [x2, y2] = pt(b, r), lg = (b - a) / 50 * 270 > 180 ? 1 : 0; return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${lg} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="10" fill="none"/>`; };
+  let h = arc(0, 10, "#5DCAA5") + arc(10, 25, "#FAC775") + arc(25, 50, "#E24B4A");
+  for (let x = 0; x <= 50; x += 5) {
+    const [ox, oy] = pt(x, r - 9), [ix, iy] = pt(x, r - (x % 10 === 0 ? 19 : 14));
+    h += `<line x1="${ox.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" style="stroke:var(--gold-2)" stroke-width="${x % 10 === 0 ? 2 : 1}"/>`;
+    if (x % 10 === 0 && x > 0) { const [lx, ly] = pt(x, r + 15); h += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" font-size="12" font-weight="600" style="fill:var(--mint)" text-anchor="middle">${x}</text>`; }
+  }
+  const [nx, ny] = pt(v, r - 16), txt = risk ? (v % 1 ? v.toFixed(1) : v) + "%" : "-";
+  h += `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" style="stroke:var(--gold)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" style="fill:var(--gold)"/><circle cx="${cx}" cy="${cy}" r="4" style="fill:var(--em)"/>`;
+  h += `<text x="${cx}" y="${cy + 38}" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">${txt}</text><text x="${cx}" y="${cy + 56}" font-size="11" style="fill:var(--mint)" text-anchor="middle">per position</text>`;
+  return `<svg class="speedo" viewBox="-14 -6 228 166" role="img" aria-label="Risk level ${v}% of a 50% maximum">${h}</svg>`;
 }
 const tog = on => `<span class="tog${on ? " on" : ""}" role="img" aria-label="${on ? "On" : "Off"}"></span>`;
 function phasePill(p, o, d) {
@@ -446,13 +529,27 @@ function acctSwitch() {
 }
 
 /* ---------- Home ---------- */
+const OFFLINE_MS = 5 * 60000;
+function statusCards(acc) {
+  const c = acc.conn, age = Date.now() - (acc.updated || 0) * 1000, tz = tzOf(acc), out = [];
+  if (age > OFFLINE_MS)
+    out.push(`<div class="status bad"><div class="row"><b>EA not sending</b><span class="sp"></span><span class="lb" style="color:inherit">since ${tzTime(acc.updated || 0, tz)}</span></div>
+      <p>Nothing from MT5 for ${esc(left(age))}. MT5 or the VPS may be closed, the EA was removed, or its app link stopped (email, password or WebRequest URLs).</p>
+      <p style="font-weight:600">Check: VPS on · MT5 open · Algo Trading green</p></div>`);
+  if (c && c.broker === false) out.push(`<div class="status warn"><b>Broker disconnected</b><p>The EA is running but MT5 lost the broker. No new trades until it reconnects.</p></div>`);
+  if (c && c.algo === false) out.push(`<div class="status warn"><b>Algo Trading is off</b><p>Press the Algo Trading button in MT5 so it turns green.</p></div>`);
+  if (c && c.acct === false) out.push(`<div class="status warn"><b>Account does not allow EA trading</b><p>Log in with the trading password (not the investor password), or ask the broker.</p></div>`);
+  if (!out.length && c) out.push(`<div class="status ok"><div class="row"><b>Broker connected</b><span class="sp"></span><span class="pill" style="background:var(--pos);color:#fff">OK</span></div><p>Algo Trading on${c.ping ? " · ping " + c.ping + " ms" : ""}</p></div>`);
+  return out.join("");
+}
 function pageHome(acc) {
   const e = acc.engine || {}, cur = acc.currency || "", P = acc.pnl || {}, st = e.strat || {};
-  const pd = (lbl, p, bg, fg) => `<div style="background:${bg}"><span class="lb" style="color:${fg}">${lbl}</span><b class="num ${p ? cls(p.pl) : ""}">${p ? signed(p.pl) : "-"}</b></div>`;
+  const pd = (lbl, p, bg, fg) => `<div style="background:${bg}"><span class="lb">${lbl}</span><b class="num ${p ? cls(p.pl) : ""}">${p ? signed(p.pl) : "-"}</b></div>`;
   const risk = +e.risk || 0, open = +e.openRisk || 0, cap = +e.capTotal || 100;
   const pos = (acc.positions || []).slice().sort((a, b) => (b.t || 0) - (a.t || 0));
   return `<div class="stack">
     ${acctSwitch()}
+    ${statusCards(acc)}
     ${e.expired ? `<div class="banner bad"><b>Licence expired${e.expiry ? " on " + esc(e.expiry) : ""}.</b> The EA no longer opens trades. Contact ${SUPPORT} to renew.</div>` : ""}
     <div class="card">
       <span class="lb">Balance</span><div class="bal num">${money(acc.balance, cur)}</div>
@@ -462,7 +559,7 @@ function pageHome(acc) {
     <div class="trio">${pd("Today", P.day, "var(--pos-soft)", "var(--em-2)")}${pd("This week", P.week, "var(--gold-soft)", "var(--gold-txt)")}${pd("This month", P.month, "var(--neg-soft)", "#712B13")}</div>
     <div class="engine">
       <div class="row"><b style="color:var(--gold-2);font-size:16px">Engine</b><span class="sp"></span><span class="pill" style="background:var(--em-2);color:var(--mint)">${esc(e.tf || "2H")} · ${esc(e.ovr || "4H")} override</span></div>
-      <div class="gauge">${gauge(risk)}<div><span class="lb">Risk level</span><div class="num" style="font-size:24px;font-weight:700;color:#fff">${risk ? risk.toFixed(risk % 1 ? 1 : 0) + "%" : "-"}</div><span class="lb">per position · max ${e.capSingle || 50}%</span></div></div>
+      ${gauge(risk)}
       <div class="row" style="justify-content:space-between;margin-bottom:5px"><span class="lb">Total open risk</span><span class="lb num" style="color:var(--gold-2)">${open.toFixed(1)}% of ${cap}%</span></div>
       <div class="bar"><i style="width:${Math.min(100, open / cap * 100).toFixed(1)}%"></i></div>
       <div style="margin-top:6px">
@@ -592,19 +689,37 @@ const AIC = {
   loss: ["var(--neg-soft)", "var(--neg)", '<path d="M7 7l10 10M17 9v8H9"/>'], be: ["var(--gold-soft)", "var(--gold-txt)", '<path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/>'],
   skip: ["var(--gray-soft)", "var(--gray)", '<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>'], pred: ["var(--blue-soft)", "var(--blue)", '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>'],
   lic: ["var(--neg-soft)", "var(--neg)", '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'],
+  rej: ["var(--neg-soft)", "var(--neg)", '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>'],
+  disc: ["var(--warn-soft)", "var(--warn)", '<path d="M3 3l18 18M9 5l3-1a8 8 0 0 1 8 6M4 10a8 8 0 0 0 10 9"/>'],
+  algo: ["var(--warn-soft)", "var(--warn)", '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'],
+  conn: ["var(--pos-soft)", "var(--pos)", '<path d="M7 12h10M12 7v10"/><circle cx="12" cy="12" r="9"/>'],
 };
+const LOGTAG = { rej: ["REJECTED", "t-err"], disc: ["DISCONNECT", "t-warn"], algo: ["ALGO OFF", "t-warn"], conn: ["CONNECTED", "t-ok"], skip: ["SKIP", "t-warn"],
+  open: ["OPEN", "t-ok"], be: ["BREAK-EVEN", "t-ok"], pred: ["PREDICTION", "t-info"], lic: ["LICENCE", "t-err"], info: ["INFO", "t-info"] };
+const LOGF = { all: () => true, err: k => k === "rej" || k === "disc" || k === "algo" || k === "lic", skip: k => k === "skip", trades: k => k === "open" || k === "be" || k === "conn" };
 function pageAlerts(acc) {
-  const tz = tzOf(acc), list = [];
-  for (const ev of acc.events || []) list.push({ t: ev.t, k: ev.k, title: ev.txt, sub: "" });
-  const evOpen = new Set((acc.events || []).filter(e => e.k === "open").map(e => e.sym));
+  const tz = tzOf(acc), evs = acc.events || [], nErr = evs.filter(x => LOGF.err(x.k) && Date.now() / 1000 - x.t < 86400).length;
+  const tabs = `<div class="row"><h2>Alerts</h2><span class="sp"></span>${nErr ? `<span class="pill p-neg">${nErr} error${nErr > 1 ? "s" : ""}</span>` : ""}</div>
+    <div class="seg"><button data-atab="alerts" aria-pressed="${A.atab !== "log"}">Alerts</button><button data-atab="log" aria-pressed="${A.atab === "log"}">Experts log</button></div>`;
+  if (A.atab === "log") {
+    const list = evs.filter(x => LOGF[A.logf] ? LOGF[A.logf](x.k) : true).slice().sort((a, b) => b.t - a.t);
+    return `<div class="stack">${tabs}
+      <div class="seg">${[["all", "All"], ["err", "Errors"], ["skip", "Skipped"], ["trades", "Trades"]].map(([k, l]) => `<button data-logf="${k}" aria-pressed="${A.logf === k}">${l}</button>`).join("")}</div>
+      <div class="card" style="padding:2px 14px">${list.length ? list.map(x => { const t = LOGTAG[x.k] || ["LOG", "t-info"]; return `<div class="lg"><span class="tag ${t[1]}">${t[0]}</span>${esc(tzTime(x.t, tz))}${x.sym ? " " + esc(x.sym) : ""}<br><span style="color:${t[1] === "t-err" ? "var(--neg)" : "var(--muted)"}">${esc(x.txt)}</span></div>`; }).join("")
+        : `<p class="muted" style="padding:12px 0">${acc.conn ? "Nothing in the log yet." : "Update the EA to the latest " + EA + " to see its log here."}</p>`}</div>
+      <p class="note">Rejected trades, connection changes, skipped signals and trades from the EA. MT5 keeps the full log in its Experts tab.</p></div>`;
+  }
+  const list = [];
+  for (const ev of evs) if (["open", "be", "pred", "rej", "disc", "algo", "conn", "lic"].includes(ev.k)) list.push({ t: ev.t, k: ev.k, title: ev.txt, sub: "" });
+  const evOpen = new Set(evs.filter(e => e.k === "open").map(e => e.sym));
   for (const p of acc.positions || []) if (!evOpen.has(p.sym) && p.t) list.push({ t: p.t, k: "open", title: `${p.side === "buy" ? "Buy" : "Sell"} ${p.sym} · ${p.strat || ""}`, sub: `${(+p.vol).toFixed(2)} lot at ${p.open}` });
   for (const d of (acc.deals || []).slice(0, 30)) list.push({ t: d.t, k: d.pl >= 0 ? "close" : "loss", title: `Closed ${d.sym} ${signed(d.pl)}`, sub: `${d.side === "buy" ? "Buy" : "Sell"} · ${d.strat || ""} · ${(HOW[d.how] || ["", ""])[0]}` });
-  const cut = Date.now() / 1000 - 7 * 86400;
-  list.sort((a, b) => b.t - a.t);
-  return `<div class="stack"><div class="row"><h2>Alerts</h2><span class="sp"></span><button class="btn ghost" id="btn-settings" style="padding:8px 12px">Alert settings</button></div>
-    ${list.filter(x => x.t >= cut).length ? list.filter(x => x.t >= cut).slice(0, 40).map(x => { const ic = AIC[x.k] || AIC.skip; return `<div class="card al"><span class="ic" style="background:${ic[0]};color:${ic[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[2]}</svg></span>
+  const cut = Date.now() / 1000 - 7 * 86400, shown = list.filter(x => x.t >= cut).sort((a, b) => b.t - a.t).slice(0, 40);
+  return `<div class="stack">${tabs}
+    ${shown.length ? shown.map(x => { const ic = AIC[x.k] || AIC.skip; return `<div class="card al"><span class="ic" style="background:${ic[0]};color:${ic[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[2]}</svg></span>
       <div style="min-width:0"><b style="font-size:14.5px">${esc(x.title)}</b><div class="lb">${x.sub ? esc(x.sub) + " · " : ""}${esc(tzStamp(x.t, tz))} ${tzLbl(tz)}</div></div></div>`; }).join("")
-      : `<div class="card"><p class="muted">No alerts in the last 7 days. New trades, break-even moves, skipped trades and news predictions show here.</p></div>`}
+      : `<div class="card"><p class="muted">No alerts in the last 7 days. New trades, break-even moves, rejected trades, connection problems and news predictions show here.</p></div>`}
+    <button class="btn ghost" id="btn-settings">Alert settings</button>
   </div>`;
 }
 
@@ -690,6 +805,7 @@ async function makePdf() {
 
 /* ---------- menu (settings, refresh, password, sign out) ---------- */
 const MI = {
+  palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .2-2.3 1.4-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg>',
   bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
   sync: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>',
@@ -705,10 +821,18 @@ function renderMenu() {
       <div style="padding:0 10px">
         <label class="switch"><span><b>New trades</b><div class="note">When the engine opens a trade.</div></span><input type="checkbox" data-pref="trades" ${p.trades ? "checked" : ""}></label>
         <label class="switch"><span><b>News predictions</b><div class="note">BUY / SELL call 10 min before high-impact news.</div></span><input type="checkbox" data-pref="preds" ${p.preds ? "checked" : ""}></label>
+        <label class="switch"><span><b>Problems</b><div class="note">Rejected trades, disconnects, Algo Trading off, EA offline.</div></span><input type="checkbox" data-pref="errors" ${p.errors ? "checked" : ""}></label>
         <label class="switch"><span><b>News pause reminders</b><div class="note">NFP, CPI, PPI, FOMC without a prediction.</div></span><input type="checkbox" data-pref="news" ${p.news ? "checked" : ""}></label>
       </div>
       <button class="btn ghost" id="btn-test" style="margin:8px 10px">Send a test alert</button>
       <p class="note" style="padding:0 10px 8px">With the app closed, Android checks about every 15 minutes, and the prediction is scheduled for 10 minutes before the release. For reliable alerts set Battery for DarkEngine to <b>Unrestricted</b>.</p>
+      <button class="mi" id="mi-back">← Back</button>`;
+    return;
+  }
+  if (A.menu === "colours") {
+    const cur = store.get("theme", "sunset");
+    m.innerHTML = `<div style="padding:8px 10px"><b>Colours</b><p class="note" style="margin-top:4px">Pick a theme for the whole app. Profit stays green and loss stays red.</p></div>
+      <div class="swatches">${THEMES.map(([id, name, c]) => `<button class="swatch" data-theme="${id}" aria-pressed="${cur === id}">${c.map(x => `<i style="background:${x};border:1px solid rgba(0,0,0,.1)"></i>`).join("")}<span style="margin-left:4px;font-weight:600">${esc(name)}</span></button>`).join("")}</div>
       <button class="mi" id="mi-back">← Back</button>`;
     return;
   }
@@ -717,6 +841,7 @@ function renderMenu() {
     return;
   }
   m.innerHTML = `<div style="padding:8px 10px"><span class="lb">Signed in as</span><div style="font-weight:600;overflow-wrap:anywhere">${esc(A.user ? A.user.email : "")}</div></div>
+    <button class="mi" id="mi-colours">${MI.palette}Colours</button>
     <button class="mi" id="mi-settings">${MI.bell}Alert settings</button>
     <button class="mi" id="mi-refresh">${MI.sync}Refresh now</button>
     <button class="mi" id="mi-link">${MI.link}Link an MT5 account</button>
@@ -785,6 +910,10 @@ document.addEventListener("click", e => {
   if (b.dataset.mode) { A.mode = b.dataset.mode; A.err = ""; A.ok = ""; render(); return; }
   if (b.dataset.acct) { A.sel = b.dataset.acct; store.set("acct", A.sel); render(); return; }
   if (b.dataset.ntab) { A.newsTab = b.dataset.ntab; store.set("newsTab", A.newsTab); render(); return; }
+  if (b.dataset.atab) { A.atab = b.dataset.atab; store.set("atab", A.atab); render(); return; }
+  if (b.dataset.logf) { A.logf = b.dataset.logf; render(); return; }
+  if (b.dataset.theme) { applyTheme(b.dataset.theme); renderMenu(); render(); return; }
+  if (b.id === "mi-colours") { A.menu = "colours"; renderMenu(); return; }
   if (b.dataset.hist) { A.hist = b.dataset.hist; store.set("hist", A.hist); render(); return; }
 });
 document.addEventListener("submit", e => {
@@ -799,6 +928,7 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => { const t = e.target; if (t.dataset && t.dataset.pref) setPref(t.dataset.pref, t.checked); });
 
 function boot() {
+  applyTheme(store.get("theme", "sunset"));
   $("logo").innerHTML = LOGO;
   if (A.user && A.user.uid === "sample") A.user = null;
   render();
