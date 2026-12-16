@@ -4,11 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DarkEngine</title>
-<meta name="theme-color" content="#3A1230">
+<meta name="theme-color" content="#0B3B4F">
 <style>
 /* DarkEngine: warm cream ground, deep emerald engine, gold accent, teal for profit, coral for loss. */
 /* Colour themes: Sunset is the default. Menu > Colours switches them. Profit stays green and loss stays red in every theme. */
-:root, [data-theme="sunset"] {
+/* Aurora is the default */
+:root, [data-theme="aurora"] {
+  --bg: #F2FAF8; --card: #FFFFFF; --line: #CFE8EE; --line-2: #BFE3EE;
+  --ink: #0B3B4F; --ink-2: #2D5566; --muted: #4F7A8C; --dim: #8FB2C0;
+  --em: #19324A; --em-2: #24476A; --em-3: #11698E; --mint: #8FD3E8; --mint-2: #8FD3E8;
+  --gold: #F5A623; --gold-2: #FFD27A; --gold-ink: #3D2600; --gold-soft: #FFF1D6; --gold-txt: #8A5A00;
+  --pos: #0F6E56; --pos-soft: #E1F5EE; --neg: #A32D2D; --neg-soft: #FCEBEB; --neg-2: #F09595;
+  --warn: #854F0B; --warn-soft: #FAEEDA; --warn-line: #EF9F27;
+  --blue-soft: #E0F2F8; --blue: #11698E; --gray-soft: #F1EFE8; --gray: #5F5E5A;
+  --hdr: #0B3B4F; --hdr-ink: #FFFFFF; --hdr-sub: #8FD3E8; --hero: #11698E; --hero-sub: #BDE6F3;
+  --t1: #D8F3EC; --t1f: #0F6E56; --t2: #FFF1D6; --t2f: #8A5A00; --t3: #FCE4EC; --t3f: #993556;
+  --dock: #0B3B4F; --dock-ink: #6C8FA3; --dock-act: #F5A623; --acc: #11698E; --acc-ink: #FFFFFF; --hist: #F5A623; --hist-ink: #3D2600;
+  --r: 16px;
+  --f: "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+}
+[data-theme="sunset"] {
+  --hdr: #3A1230; --hdr-ink: #FFFFFF; --hdr-sub: #ED93B1; --hero: #D85A30; --hero-sub: #FAECE7;
+  --t1: #FAECE7; --t1f: #993C1D; --t2: #FBEAF0; --t2f: #993556; --t3: #FAEEDA; --t3f: #854F0B;
+  --dock: #3A1230; --dock-ink: #A07784; --dock-act: #F0997B; --acc: #D85A30; --acc-ink: #FFFFFF; --hist: #3A1230; --hist-ink: #F5C4B3;
   --bg: #FFF7F2; --card: #FFFFFF; --line: #F3D9D0; --line-2: #EBC3B6;
   --ink: #3A1230; --ink-2: #5A3344; --muted: #8C5A66; --dim: #C9A3AE;
   --em: #3A1230; --em-2: #5E2448; --em-3: #D85A30; --mint: #ED93B1; --mint-2: #ED93B1;
@@ -20,6 +38,9 @@
   --f: "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
 }
 [data-theme="emerald"] {
+  --hdr: #04342C; --hdr-ink: #FFFFFF; --hdr-sub: #9FE1CB; --hero: #0F6E56; --hero-sub: #C9EEDF;
+  --t1: #E1F5EE; --t1f: #0F6E56; --t2: #FAEEDA; --t2f: #854F0B; --t3: #FAECE7; --t3f: #993C1D;
+  --dock: #04342C; --dock-ink: #5F8F80; --dock-act: #FAC775; --acc: #04342C; --acc-ink: #FAC775; --hist: #EF9F27; --hist-ink: #412402;
   --bg: #FBF7EF; --card: #FFFFFF; --line: #EADFCB; --line-2: #DCCDB0;
   --ink: #04342C; --ink-2: #3D4A43; --muted: #8A7451; --dim: #B3A68C;
   --em: #04342C; --em-2: #085041; --em-3: #0F6E56; --mint: #9FE1CB; --mint-2: #5DCAA5;
@@ -27,6 +48,9 @@
   --blue-soft: #E6F1FB; --blue: #185FA5;
 }
 [data-theme="royal"] {
+  --hdr: #0C2D5C; --hdr-ink: #FFFFFF; --hdr-sub: #85B7EB; --hero: #185FA5; --hero-sub: #B5D4F4;
+  --t1: #E1F5EE; --t1f: #0F6E56; --t2: #E6F1FB; --t2f: #185FA5; --t3: #FAEEDA; --t3f: #854F0B;
+  --dock: #0C2D5C; --dock-ink: #6F86A8; --dock-act: #FAC775; --acc: #185FA5; --acc-ink: #FFFFFF; --hist: #0C2D5C; --hist-ink: #FAC775;
   --bg: #F3F6FB; --card: #FFFFFF; --line: #DCE4F0; --line-2: #C5D3E8;
   --ink: #0C2D5C; --ink-2: #2F4A6E; --muted: #5B6B85; --dim: #9AA8BF;
   --em: #0C2D5C; --em-2: #1D4A8A; --em-3: #185FA5; --mint: #85B7EB; --mint-2: #85B7EB;
@@ -34,6 +58,9 @@
   --blue-soft: #E6F1FB; --blue: #185FA5;
 }
 [data-theme="lavender"] {
+  --hdr: #26215C; --hdr-ink: #FFFFFF; --hdr-sub: #CECBF6; --hero: #534AB7; --hero-sub: #CECBF6;
+  --t1: #E1F5EE; --t1f: #0F6E56; --t2: #EEEDFE; --t2f: #534AB7; --t3: #FBEAF0; --t3f: #993556;
+  --dock: #26215C; --dock-ink: #8F88D8; --dock-act: #F4C0D1; --acc: #534AB7; --acc-ink: #FFFFFF; --hist: #D4537E; --hist-ink: #FFFFFF;
   --bg: #F5F4FF; --card: #FFFFFF; --line: #E2DFF7; --line-2: #CECBF6;
   --ink: #26215C; --ink-2: #3C3489; --muted: #6B6890; --dim: #AFA9EC;
   --em: #26215C; --em-2: #3C3489; --em-3: #534AB7; --mint: #CECBF6; --mint-2: #AFA9EC;
@@ -41,10 +68,13 @@
   --blue-soft: #E6F1FB; --blue: #185FA5;
 }
 [data-theme="midnight"] {
+  --hdr: #0A0D12; --hdr-ink: #FFFFFF; --hdr-sub: #AFA9EC; --hero: #26215C; --hero-sub: #CECBF6;
+  --t1: #0E2E25; --t1f: #9FE1CB; --t2: #16243A; --t2f: #85B7EB; --t3: #3A1A1A; --t3f: #F09595;
+  --dock: #0A0D12; --dock-ink: #5E6778; --dock-act: #AFA9EC; --acc: #7F77DD; --acc-ink: #FFFFFF; --hist: #26215C; --hist-ink: #FFFFFF;
   --bg: #12151C; --card: #1B2029; --line: #2A3140; --line-2: #3A4356;
   --ink: #E8ECF2; --ink-2: #C3CAD6; --muted: #8D97A8; --dim: #5E6778;
-  --em: #0A0D12; --em-2: #1F2633; --em-3: #1D9E75; --mint: #9FE1CB; --mint-2: #5DCAA5;
-  --gold: #EF9F27; --gold-2: #FAC775; --gold-ink: #412402; --gold-soft: #2A2416; --gold-txt: #FAC775;
+  --em: #1B2029; --em-2: #2A3140; --em-3: #7F77DD; --mint: #9FE1CB; --mint-2: #5DCAA5;
+  --gold: #7F77DD; --gold-2: #AFA9EC; --gold-ink: #FFFFFF; --gold-soft: #1E1C33; --gold-txt: #AFA9EC;
   --pos: #5DCAA5; --pos-soft: #0E2E25; --neg: #F09595; --neg-soft: #3A1A1A; --neg-2: #F09595;
   --warn: #FAC775; --warn-soft: #2E2413; --warn-line: #BA7517;
   --blue-soft: #16243A; --blue: #85B7EB; --gray-soft: #262B35; --gray: #B4B2A9;
@@ -73,33 +103,33 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; border: 0; b
 .p-gold { background: var(--gold-soft); color: var(--gold-txt); } .p-gray { background: var(--gray-soft); color: var(--gray); }
 .p-blue { background: var(--blue-soft); color: var(--blue); } .p-em { background: var(--em); color: var(--gold-2); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 11px 16px; font-weight: 600; background: var(--em); color: #fff; }
-.btn.gold { background: var(--gold); color: var(--gold-ink); }
+.btn.gold { background: var(--acc); color: var(--acc-ink); }
 .btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line-2); }
 .btn.wide { width: 100%; }
 .btn[disabled] { opacity: .6; }
 .seg { display: flex; gap: 6px; flex-wrap: wrap; }
 .seg button { padding: 6px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--gold-txt); font-size: 13px; font-weight: 600; }
-.seg button[aria-pressed="true"] { background: var(--em); border-color: var(--em); color: var(--gold-2); }
+.seg button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
 svg { display: block; }
 
 /* top bar */
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--hdr); color: var(--hdr-ink); border-bottom: 0; }
 .top .wrap { display: flex; align-items: center; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
-.logo { width: 36px; height: 36px; border-radius: 11px; background: var(--em); display: grid; place-items: center; flex: none; }
+.logo { width: 36px; height: 36px; border-radius: 11px; background: var(--gold); display: grid; place-items: center; flex: none; }
 .logo svg { width: 22px; height: 22px; }
 .brand b { display: block; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
-.brand span { font-size: 12px; color: var(--gold-txt); }
+.brand span { font-size: 12px; color: var(--hdr-sub); }
 .live { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); display: inline-block; margin-right: 5px; vertical-align: 1px; }
 .live.on { background: #1D9E75; box-shadow: 0 0 0 3px rgba(29,158,117,.25); }
 .live.off { background: var(--neg-2); }
-.iconbtn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--card); flex: none; }
+.iconbtn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: var(--hdr-ink); flex: none; }
 .iconbtn svg { width: 20px; height: 20px; }
 
 /* dock */
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--line); padding: 6px max(8px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-around; }
-.dock button { display: grid; justify-items: center; gap: 2px; font-size: 11px; color: var(--dim); padding: 6px 8px; border-radius: 12px; min-width: 58px; font-weight: 600; }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--dock); border-top: 0; padding: 6px max(8px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-around; }
+.dock button { display: grid; justify-items: center; gap: 2px; font-size: 11px; color: var(--dock-ink); padding: 6px 8px; border-radius: 12px; min-width: 58px; font-weight: 600; }
 .dock button svg { width: 22px; height: 22px; }
-.dock button[aria-current="page"] { color: var(--em); background: var(--gold-soft); }
+.dock button[aria-current="page"] { color: var(--dock-act); background: rgba(255,255,255,.08); }
 
 /* home */
 .bal { font-size: 26px; font-weight: 700; margin: 2px 0 10px; }
@@ -110,6 +140,13 @@ svg { display: block; }
 .engine .lb { color: var(--mint); }
 .speedo { display: block; width: 100%; max-width: 240px; height: auto; margin: 2px auto 0; }
 .status { border-radius: 14px; padding: 10px 12px; }
+.connline { display: flex; align-items: center; gap: 8px; border-radius: 12px; padding: 8px 12px; font-size: 13px; background: var(--pos-soft); color: var(--pos); font-weight: 600; }
+.connline i { width: 8px; height: 8px; border-radius: 50%; background: #1D9E75; flex: none; }
+.hero { background: var(--hero); color: #fff; border-radius: var(--r); padding: 14px; }
+.hero .lb { color: var(--hero-sub); }
+.hero .pos { color: #A7F3D0; } .hero .neg { color: #FFC9C9; }
+.histcard { background: var(--hist); color: var(--hist-ink); border-radius: var(--r); padding: 14px; }
+.histcard .lb { color: var(--hist-ink); opacity: .85; }
 .status.ok { background: var(--pos-soft); color: var(--pos); }
 .status.bad { background: var(--neg-soft); color: var(--neg); border: 1px solid var(--neg-2); }
 .status.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-line); }
@@ -216,9 +253,10 @@ ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14
    ===================================================================== */
 const FB = { apiKey: "AIzaSyBUsA_mZf0_wMqrL0sOzPrc5mhH4EksD90", project: "eagletracker-ca2ff", db: "https://firestore.googleapis.com" };
 const EA = "DarkEngine V2.0";
-const APP_VER = "5.1";
+const APP_VER = "5.2";
 const SUPPORT = "chokalamiles@gmail.com";
 const THEMES = [
+  ["aurora", "Aurora", ["#0B3B4F", "#11698E", "#F5A623"]],
   ["sunset", "Sunset", ["#3A1230", "#F0997B", "#FFF7F2"]], ["emerald", "Emerald and gold", ["#04342C", "#EF9F27", "#FBF7EF"]],
   ["royal", "Royal blue", ["#0C2D5C", "#EF9F27", "#F3F6FB"]], ["lavender", "Lavender", ["#26215C", "#D4537E", "#F5F4FF"]],
   ["midnight", "Midnight (dark)", ["#0A0D12", "#EF9F27", "#1B2029"]],
@@ -226,10 +264,10 @@ const THEMES = [
 function applyTheme(id) {
   const t = THEMES.find(x => x[0] === id) || THEMES[0];
   document.documentElement.setAttribute("data-theme", t[0]);
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t[2][0]);
-  try { localStorage.setItem("de5:theme", JSON.stringify(t[0])); } catch (e) {}
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--hdr").trim() || t[2][0]);
+  try { localStorage.setItem("de5:theme2", JSON.stringify(t[0])); } catch (e) {}
 }
-const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
+const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--hdr)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = {
@@ -539,24 +577,24 @@ function statusCards(acc) {
   if (c && c.broker === false) out.push(`<div class="status warn"><b>Broker disconnected</b><p>The EA is running but MT5 lost the broker. No new trades until it reconnects.</p></div>`);
   if (c && c.algo === false) out.push(`<div class="status warn"><b>Algo Trading is off</b><p>Press the Algo Trading button in MT5 so it turns green.</p></div>`);
   if (c && c.acct === false) out.push(`<div class="status warn"><b>Account does not allow EA trading</b><p>Log in with the trading password (not the investor password), or ask the broker.</p></div>`);
-  if (!out.length && c) out.push(`<div class="status ok"><div class="row"><b>Broker connected</b><span class="sp"></span><span class="pill" style="background:var(--pos);color:#fff">OK</span></div><p>Algo Trading on${c.ping ? " · ping " + c.ping + " ms" : ""}</p></div>`);
+  if (!out.length && c) out.push(`<div class="connline"><i></i>Broker connected · Algo Trading on${c.ping ? " · " + c.ping + " ms" : ""}</div>`);
   return out.join("");
 }
 function pageHome(acc) {
   const e = acc.engine || {}, cur = acc.currency || "", P = acc.pnl || {}, st = e.strat || {};
-  const pd = (lbl, p, bg, fg) => `<div style="background:${bg}"><span class="lb">${lbl}</span><b class="num ${p ? cls(p.pl) : ""}">${p ? signed(p.pl) : "-"}</b></div>`;
+  const pd = (lbl, p, bg, fg) => `<div style="background:${bg}"><span class="lb" style="color:${fg}">${lbl}</span><b class="num ${p ? cls(p.pl) : ""}">${p ? signed(p.pl) : "-"}</b></div>`;
   const risk = +e.risk || 0, open = +e.openRisk || 0, cap = +e.capTotal || 100;
   const pos = (acc.positions || []).slice().sort((a, b) => (b.t || 0) - (a.t || 0));
   return `<div class="stack">
     ${acctSwitch()}
     ${statusCards(acc)}
     ${e.expired ? `<div class="banner bad"><b>Licence expired${e.expiry ? " on " + esc(e.expiry) : ""}.</b> The EA no longer opens trades. Contact ${SUPPORT} to renew.</div>` : ""}
-    <div class="card">
+    <div class="hero">
       <span class="lb">Balance</span><div class="bal num">${money(acc.balance, cur)}</div>
       <div class="row" style="justify-content:space-between"><div><span class="lb">Equity</span><div class="num" style="font-weight:600">${money(acc.equity, cur)}</div></div>
       <div style="text-align:right"><span class="lb">Floating</span><div class="num ${cls(acc.floating)}" style="font-weight:600">${signed(acc.floating)}</div></div></div>
     </div>
-    <div class="trio">${pd("Today", P.day, "var(--pos-soft)", "var(--em-2)")}${pd("This week", P.week, "var(--gold-soft)", "var(--gold-txt)")}${pd("This month", P.month, "var(--neg-soft)", "#712B13")}</div>
+    <div class="trio">${pd("Today", P.day, "var(--t1)", "var(--t1f)")}${pd("This week", P.week, "var(--t2)", "var(--t2f)")}${pd("This month", P.month, "var(--t3)", "var(--t3f)")}</div>
     <div class="engine">
       <div class="row"><b style="color:var(--gold-2);font-size:16px">Engine</b><span class="sp"></span><span class="pill" style="background:var(--em-2);color:var(--mint)">${esc(e.tf || "2H")} · ${esc(e.ovr || "4H")} override</span></div>
       ${gauge(risk)}
@@ -736,8 +774,8 @@ function pageHistory(acc) {
   const win = x => x && x.n ? Math.round(x.w / x.n * 100) + "%" : "-";
   return `<div class="stack"><h2>History</h2>
     <div class="seg"><button data-hist="day" aria-pressed="${A.hist === "day"}">Day</button><button data-hist="week" aria-pressed="${A.hist === "week"}">Week</button><button data-hist="month" aria-pressed="${A.hist === "month"}">Month</button></div>
-    <div class="card row" style="background:var(--em-3);border:0;color:#fff"><div><span class="lb" style="color:var(--mint)">${I.label[0]} · closed P/L</span><div class="num" style="font-size:22px;font-weight:700">${c ? signed(c.pl) : "-"}</div></div><span class="sp"></span>
-      <div style="text-align:right"><span class="lb" style="color:var(--mint)">Win rate</span><div style="font-weight:700">${win(c)}</div><span class="lb" style="color:var(--mint)">${c ? c.n : 0} trades</span></div></div>
+    <div class="histcard row"><div><span class="lb">${I.label[0]} · closed P/L</span><div class="num" style="font-size:22px;font-weight:700">${c ? signed(c.pl) : "-"}</div></div><span class="sp"></span>
+      <div style="text-align:right"><span class="lb">Win rate</span><div style="font-weight:700">${win(c)}</div><span class="lb">${c ? c.n : 0} trades</span></div></div>
     <div class="card row"><div><span class="lb">${I.label[1]}${p ? " · " + esc(I.name(p)) : ""}</span><div class="num ${cls(p && p.pl)}" style="font-weight:700;font-size:17px">${p ? signed(p.pl) : "Not recorded yet"}</div></div><span class="sp"></span><span class="lb">${p ? p.n + " trades · " + win(p) : ""}</span></div>
     <div class="card" style="padding:4px 14px">${I.deals.length ? I.deals.map(d => `<div class="trade"><div><b>${esc(d.sym)} ${d.side === "buy" ? "buy" : "sell"}</b><div class="lb">${esc(d.strat || "")} · <span class="pill ${(HOW[d.how] || ["", "p-gray"])[1]}" style="padding:1px 7px">${(HOW[d.how] || ["Closed"])[0]}</span> · ${esc(tzStamp(d.t, tzOf(acc)))}</div></div><b class="num ${cls(d.pl)}">${signed(d.pl)}</b></div>`).join("")
       : `<p class="muted" style="padding:10px 0">No closed trades in this period.</p>`}</div>
@@ -830,7 +868,7 @@ function renderMenu() {
     return;
   }
   if (A.menu === "colours") {
-    const cur = store.get("theme", "sunset");
+    const cur = store.get("theme2", "aurora");
     m.innerHTML = `<div style="padding:8px 10px"><b>Colours</b><p class="note" style="margin-top:4px">Pick a theme for the whole app. Profit stays green and loss stays red.</p></div>
       <div class="swatches">${THEMES.map(([id, name, c]) => `<button class="swatch" data-theme="${id}" aria-pressed="${cur === id}">${c.map(x => `<i style="background:${x};border:1px solid rgba(0,0,0,.1)"></i>`).join("")}<span style="margin-left:4px;font-weight:600">${esc(name)}</span></button>`).join("")}</div>
       <button class="mi" id="mi-back">← Back</button>`;
@@ -928,7 +966,7 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => { const t = e.target; if (t.dataset && t.dataset.pref) setPref(t.dataset.pref, t.checked); });
 
 function boot() {
-  applyTheme(store.get("theme", "sunset"));
+  applyTheme(store.get("theme2", "aurora"));
   $("logo").innerHTML = LOGO;
   if (A.user && A.user.uid === "sample") A.user = null;
   render();
