@@ -252,8 +252,8 @@ ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14
    DarkEngine 5.0 - the phone app for the DarkEngine V2.0 MT5 robot
    ===================================================================== */
 const FB = { apiKey: "AIzaSyBUsA_mZf0_wMqrL0sOzPrc5mhH4EksD90", project: "eagletracker-ca2ff", db: "https://firestore.googleapis.com" };
-const EA = "DarkEngine V2.0";
-const APP_VER = "5.3";
+const EA = "DarkEngine V2.1";
+const APP_VER = "5.4";
 const SUPPORT = "chokalamiles@gmail.com";
 const THEMES = [
   ["aurora", "Aurora", ["#0B3B4F", "#11698E", "#F5A623"]],
@@ -529,7 +529,7 @@ function sampleAccounts() {
   return { "52001234": { v: 3, login: 52001234, server: "Exness-MT5Real8", broker: "Exness", name: "Sample account", currency: "USD", leverage: 500, demo: false,
     balance: +bal.toFixed(2), equity: +(bal + 131.55).toFixed(2), margin: 121.5, floating: 131.55, updated: nowS - 20, today,
     pnl, days, news, scanner, events, conn: { broker: true, algo: true, acct: true, ping: 48, since: nowS - 8880 },
-    engine: { name: EA, tf: "2H", ovr: "4H", risk: 10, maxPos: 2, openRisk: 20, capSingle: 50, capTotal: 100, be: true, beFrac: 0.5, trail: false, strat: { test: true, lps: true, e: true }, news: true, predict: true, predMin: 10, predN: 31, predHit: 19, trade: true, expired: false, expiry: "", support: SUPPORT },
+    engine: { name: EA, tf: "H1", ovr: "H4", risk: 2, maxPos: 1, openRisk: 4, capSingle: 100, capTotal: 100, be: false, beR: 1, trail: false, strat: { test: true, sos: true, lps: true, e: true }, ms: true, news: true, predict: true, predMin: 10, predN: 31, predHit: 19, trade: true, expired: false, expiry: "", support: SUPPORT },
     positions: [{ id: 880001, t: nowS - 900, sym: "XAUUSD", side: "buy", vol: 0.1, open: 2641.2, sl: 2628.4, tp: 2667.8, pl: 96.4, strat: "Phase C Test 2H" }, { id: 880002, t: nowS - 7200, sym: "BTCUSD", side: "sell", vol: 0.02, open: 97310, sl: 97310, tp: 95100, pl: 35.15, strat: "LPSY 4H" }],
     deals: deals.slice(-60).reverse() } };
 }
@@ -563,7 +563,7 @@ function emptyState() {
 }
 function linkSteps() {
   return `<ol class="steps">
-    <li>Attach <b>${EA}</b> to one chart in MT5 (any timeframe). It reads 2H and 4H by itself and trades every Market Watch pair.</li>
+    <li>Attach <b>${EA}</b> to one chart in MT5 (any timeframe). It scans and trades every Market Watch pair by itself.</li>
     <li>In the EA inputs, under <b>DarkEngine App</b>, type the same <b>email and password</b> you use here.</li>
     <li>In MT5 open <b>Tools → Options → Expert Advisors</b>, tick <b>Allow WebRequest</b> and add:<br><span class="mono">https://identitytoolkit.googleapis.com</span><br><span class="mono">${esc(FB.db)}</span></li>
     <li>Within a minute the EA dashboard shows <b>linked</b> and your account appears here.</li>
@@ -610,13 +610,15 @@ function pageHome(acc) {
       <div class="bar"><i style="width:${Math.min(100, open / cap * 100).toFixed(1)}%"></i></div>
       <div style="margin-top:6px">
         <div class="sw"><span>Phase C Test</span>${tog(st.test !== false)}</div>
+        ${st.sos !== undefined ? `<div class="sw"><span>SOS / SOW</span>${tog(st.sos !== false)}</div>` : ""}
         <div class="sw"><span>LPS / LPSY</span>${tog(st.lps !== false)}</div>
         <div class="sw"><span>Phase E</span>${tog(st.e !== false)}</div>
+        ${e.ms !== undefined ? `<div class="sw"><span>Market structure filter</span>${tog(e.ms !== false)}</div>` : ""}
         <div class="sw"><span>News filter</span>${tog(e.news !== false)}</div>
-        <div class="sw"><span>Break-even at ${Math.round((e.beFrac || 0.5) * 100)}% of TP</span>${tog(e.be !== false)}</div>
+        <div class="sw"><span>${e.beR !== undefined ? "Break-even at " + (+e.beR).toFixed(1) + "R" : "Break-even at " + Math.round((e.beFrac || 0.5) * 100) + "% of TP"}</span>${tog(e.be !== false)}</div>
         <div class="sw"><span>News predictions</span>${tog(e.predict !== false)}</div>
       </div>
-      <div class="row" style="justify-content:space-between;margin-top:6px"><span class="lb">Max positions per pair</span><b style="color:var(--gold-2)">${e.maxPos || 2}</b></div>
+      <div class="row" style="justify-content:space-between;margin-top:6px"><span class="lb">${e.maxPos === 1 ? "One trade per campaign" : "Max positions per pair"}</span><b style="color:var(--gold-2)">${e.maxPos || 2}</b></div>
       ${e.trade === false ? `<p class="lb" style="margin-top:6px;color:var(--gold-2)">Trading is off in the EA inputs (signals only).</p>` : ""}
       ${!acc.engine ? `<p class="lb" style="margin-top:6px;color:var(--gold-2)">Update the EA to ${EA} to see these settings.</p>` : ""}
     </div>
@@ -636,7 +638,7 @@ function pageScanner(acc) {
   return `<div class="stack">
     <div class="row"><h2>Scanner</h2><span class="sp"></span><span class="pill p-pos">${all.length} pairs</span></div>
     <input class="search" id="q" type="search" placeholder="Find a pair" value="${esc(A.q)}" aria-label="Find a pair">
-    <div class="card" style="padding:6px 12px"><table class="tbl"><thead><tr><th>Pair</th><th class="c">2H</th><th class="c">4H</th><th class="r">Open</th></tr></thead><tbody>
+    <div class="card" style="padding:6px 12px"><table class="tbl"><thead><tr><th>Pair</th><th class="c">${esc((acc.engine && acc.engine.tf) || "TF")}</th><th class="c">${esc(((acc.engine && acc.engine.ovr) || "HTF").split("+")[0])}</th><th class="r">Open</th></tr></thead><tbody>
       ${list.map(x => `<tr><td><b>${esc(x.s)}</b>${x.news ? ` <span class="pill p-gold">News</span>` : ""}<div class="lb" style="max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.r === false ? "Loading..." : esc(x.st || "")}</div></td>
         <td class="c">${phasePill(x.p2, x.o2, x.d2)}</td><td class="c">${phasePill(x.p4, x.o4, x.d4)}</td><td class="r num" style="font-weight:700;color:${x.n ? "var(--gold-txt)" : "var(--dim)"}">${x.n || 0}</td></tr>`).join("")}
     </tbody></table></div>
