@@ -1,6 +1,6 @@
 {
-  "appId": "com.darkengine.app",
-  "appName": "DarkEngine",
+  "appId": "com.darkengine.test",
+  "appName": "DarkEngine Test",
   "webDir": "www",
   "backgroundColor": "#FFF7F2",
   "android": {

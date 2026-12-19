@@ -65,5 +65,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest DarkEngine.apk --title "DarkEngine app (latest)" --notes "Tap DarkEngine.apk below to download and install. Built from ${GITHUB_SHA::7}." --latest
+          gh release delete test --yes --cleanup-tag || true
+          gh release create test DarkEngine.apk --title "DarkEngine test build" --notes "Tap DarkEngine.apk below to download and install. Built from ${GITHUB_SHA::7}."
