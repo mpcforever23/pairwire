@@ -253,7 +253,7 @@ ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14
    ===================================================================== */
 const FB = { apiKey: "AIzaSyBUsA_mZf0_wMqrL0sOzPrc5mhH4EksD90", project: "eagletracker-ca2ff", db: "https://firestore.googleapis.com" };
 const EA = "DarkEngine V2.0";
-const APP_VER = "5.2";
+const APP_VER = "5.3";
 const SUPPORT = "chokalamiles@gmail.com";
 const THEMES = [
   ["aurora", "Aurora", ["#0B3B4F", "#11698E", "#F5A623"]],
@@ -266,6 +266,14 @@ function applyTheme(id) {
   document.documentElement.setAttribute("data-theme", t[0]);
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--hdr").trim() || t[2][0]);
   try { localStorage.setItem("de5:theme2", JSON.stringify(t[0])); } catch (e) {}
+}
+// Automatic colours: a new theme every time the app opens or someone signs in
+function autoTheme() { try { const v = localStorage.getItem("de5:themeAuto"); return v === null ? true : JSON.parse(v); } catch (e) { return true; } }
+function setAutoTheme(on) { try { localStorage.setItem("de5:themeAuto", JSON.stringify(!!on)); } catch (e) {} }
+function nextTheme() {
+  let cur = "aurora"; try { cur = JSON.parse(localStorage.getItem("de5:theme2")) || "aurora"; } catch (e) {}
+  const pool = THEMES.filter(t => t[0] !== cur);
+  applyTheme(pool[Math.floor(Math.random() * pool.length)][0]);
 }
 const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--hdr)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
 const $ = id => document.getElementById(id);
@@ -336,7 +344,7 @@ async function submitAuth() {
   A.busy = true; render();
   try {
     if (A.mode === "reset") { await fbAuth("sendOobCode", { requestType: "PASSWORD_RESET", email }); A.ok = "Reset link sent. Check your email, then sign in."; A.mode = "in"; }
-    else { setUser(await fbAuth(A.mode === "up" ? "signUp" : "signInWithPassword", { email, password: pass, returnSecureToken: true })); A.form.pass = ""; A.accounts = null; loadAccounts(); initNotif(true); }
+    else { setUser(await fbAuth(A.mode === "up" ? "signUp" : "signInWithPassword", { email, password: pass, returnSecureToken: true })); A.form.pass = ""; A.accounts = null; if (autoTheme()) nextTheme(); loadAccounts(); initNotif(true); }
   } catch (e) { A.err = e.message; }
   A.busy = false; render();
 }
@@ -869,8 +877,8 @@ function renderMenu() {
   }
   if (A.menu === "colours") {
     const cur = store.get("theme2", "aurora");
-    m.innerHTML = `<div style="padding:8px 10px"><b>Colours</b><p class="note" style="margin-top:4px">Pick a theme for the whole app. Profit stays green and loss stays red.</p></div>
-      <div class="swatches">${THEMES.map(([id, name, c]) => `<button class="swatch" data-theme="${id}" aria-pressed="${cur === id}">${c.map(x => `<i style="background:${x};border:1px solid rgba(0,0,0,.1)"></i>`).join("")}<span style="margin-left:4px;font-weight:600">${esc(name)}</span></button>`).join("")}</div>
+    m.innerHTML = `<div style="padding:8px 10px"><b>Colours</b><p class="note" style="margin-top:4px">Automatic gives the app new colours every time you open it or sign in. Pick a theme to keep it fixed. Profit stays green and loss stays red.</p></div>
+      <div class="swatches"><button class="swatch" data-theme="auto" aria-pressed="${autoTheme()}">${THEMES.slice(0, 4).map(t => `<i style="background:${t[2][1]};border:1px solid rgba(0,0,0,.1)"></i>`).join("")}<span style="margin-left:4px;font-weight:600">Automatic (changes every login)</span></button>${THEMES.map(([id, name, c]) => `<button class="swatch" data-theme="${id}" aria-pressed="${!autoTheme() && cur === id}">${c.map(x => `<i style="background:${x};border:1px solid rgba(0,0,0,.1)"></i>`).join("")}<span style="margin-left:4px;font-weight:600">${esc(name)}</span></button>`).join("")}</div>
       <button class="mi" id="mi-back">← Back</button>`;
     return;
   }
@@ -950,7 +958,7 @@ document.addEventListener("click", e => {
   if (b.dataset.ntab) { A.newsTab = b.dataset.ntab; store.set("newsTab", A.newsTab); render(); return; }
   if (b.dataset.atab) { A.atab = b.dataset.atab; store.set("atab", A.atab); render(); return; }
   if (b.dataset.logf) { A.logf = b.dataset.logf; render(); return; }
-  if (b.dataset.theme) { applyTheme(b.dataset.theme); renderMenu(); render(); return; }
+  if (b.dataset.theme) { if (b.dataset.theme === "auto") { setAutoTheme(true); nextTheme(); } else { setAutoTheme(false); applyTheme(b.dataset.theme); } renderMenu(); render(); return; }
   if (b.id === "mi-colours") { A.menu = "colours"; renderMenu(); return; }
   if (b.dataset.hist) { A.hist = b.dataset.hist; store.set("hist", A.hist); render(); return; }
 });
@@ -966,7 +974,7 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => { const t = e.target; if (t.dataset && t.dataset.pref) setPref(t.dataset.pref, t.checked); });
 
 function boot() {
-  applyTheme(store.get("theme2", "aurora"));
+  if (autoTheme()) nextTheme(); else applyTheme(store.get("theme2", "aurora"));
   $("logo").innerHTML = LOGO;
   if (A.user && A.user.uid === "sample") A.user = null;
   render();
