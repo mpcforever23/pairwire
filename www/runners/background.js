@@ -1,5 +1,5 @@
 // DarkEngine background check. Android runs this about every 15 minutes while the app is closed.
-// It reads the linked accounts from Firestore, posts an alert for each new DarkEngine V2.0 trade,
+// It reads the linked accounts from Firestore, posts one alert for each new DarkEngine V3.0 signal,
 // and schedules each news prediction for 10 minutes before its release (re-scheduled if the call changes).
 // Each event gets a fresh context, so state lives in CapacitorKV.
 
@@ -13,7 +13,7 @@ function kvGet(k, d) { try { const r = CapacitorKV.get(k); const v = r && r.valu
 function kvSet(k, v) { CapacitorKV.set(k, JSON.stringify(v)); }
 function pad(n) { return (n < 10 ? "0" : "") + n; }
 function timeIn(sec, tz) { const d = new Date((sec + tz * 3600) * 1000); return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); }
-function digits(x) { const s = String(x).split(".")[1]; return s ? s.length : 2; }
+function digits(x) { const s = String(x).split(".")[1]; return s ? Math.max(2, s.length) : 2; }
 function left(ms) { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? m + " min" : Math.floor(m / 60) + "h " + (m % 60) + "m"; }
 
 async function idToken(auth) {
@@ -48,21 +48,27 @@ async function check() {
     const tz = acc.pnl && isFinite(acc.pnl.tz) ? Number(acc.pnl.tz) : 3;
     const lbl = tz === 3 ? " EAT" : "";
     const lead = ((acc.engine && acc.engine.predMin) || 10) * 60000;
-    const pos = acc.positions || [];
+    const trap = !!(acc.engine && acc.engine.kind === "trap");   // DarkEngine V3.0; older versions only give news predictions
+    const groups = {};
+    const pos = trap ? acc.positions || [] : [];
     for (let k = 0; k < pos.length; k++) {
-      const p = pos[k];
-      if (p.id == null) continue;
-      const id = hid("pos:" + acc.login + ":" + p.id);
-      if (seen.has(id)) continue;
-      seen.add(id);
-      if (first || prefs.trades === false || !p.t || now - p.t * 1000 > RECENT_MS) continue;
-      const d = digits(p.open), f = v => v ? Number(v).toFixed(d) : "none";
-      out.push({ id, title: "DarkEngine " + (p.side === "buy" ? "BUY" : "SELL") + " " + p.sym,
-        body: Number(p.vol).toFixed(2) + " lots at " + f(p.open) + " · SL " + f(p.sl) + " · TP " + f(p.tp) + (p.strat ? " · " + p.strat : ""),
+      const p = pos[k], g = p.sig ? p.sym + p.sig : p.sym + p.side + (p.sl || p.t);
+      if (p.id != null) (groups[g] = groups[g] || []).push(p);
+    }
+    for (const g of Object.keys(groups)) {
+      const l = groups[g].sort((a, b) => (a.tpn || 0) - (b.tpn || 0)), p = l[0];
+      const fresh = l.filter(x => !seen.has(hid("pos:" + acc.login + ":" + x.id)));
+      if (!fresh.length) continue;
+      const id = hid("pos:" + acc.login + ":" + fresh[0].id);
+      for (let k = 0; k < fresh.length; k++) seen.add(hid("pos:" + acc.login + ":" + fresh[k].id));
+      if (fresh.length < l.length || first || prefs.trades === false || !p.t || now - p.t * 1000 > RECENT_MS) continue;
+      const d = Math.max.apply(null, [p.open, p.sl].concat(l.map(x => x.tp)).map(digits)), f = v => v ? Number(v).toFixed(d) : "none";
+      out.push({ id, title: (p.side === "buy" ? "BUY " : "SELL ") + p.sym + ": " + l.length + " position" + (l.length > 1 ? "s" : "") + " opened",
+        body: "Entry " + f(p.open) + " · SL " + f(p.sl) + " · " + l.map(x => "TP" + x.tpn + " " + f(x.tp)).join(" · "),
         channelId: CHANNEL, smallIcon: ICON, autoCancel: true });
     }
     // rejected trades, broker disconnects, Algo Trading off (sent by the EA)
-    const evs = acc.events || [];
+    const evs = trap ? acc.events || [] : [];
     for (let k = 0; k < evs.length; k++) {
       const ev = evs[k];
       if (["rej", "disc", "algo", "conn", "lic"].indexOf(ev.k) < 0) continue;
@@ -75,7 +81,7 @@ async function check() {
     }
     // the EA stopped sending (MT5 or VPS closed)
     const offKey = "off:" + acc.login, off = acc.updated && now - acc.updated * 1000 > 15 * 60000, wasOff = kvGet(offKey, false);
-    if (acc.updated && !!off !== !!wasOff) {
+    if (trap && acc.updated && !!off !== !!wasOff) {
       kvSet(offKey, !!off);
       if (!first && prefs.errors !== false)
         out.push({ id: hid(offKey + ":" + (off ? acc.updated : now)), title: off ? "EA offline for " + left(now - acc.updated * 1000) : "EA back online",
@@ -91,9 +97,6 @@ async function check() {
       if (n.pr && prefs.preds !== false) {
         title = n.cur + " " + n.name + ": " + n.pr.sym + " " + n.pr.side;
         body = "Release at " + timeIn(n.t, tz) + lbl + (n.pr.conf >= 0 ? " (" + n.pr.conf + "% right before)" : "") + ". " + (n.pr.why || "");
-      } else if (n.filt && prefs.news !== false) {
-        title = n.cur + " news in " + left(Math.min(lead, t - now));
-        body = n.name + " at " + timeIn(n.t, tz) + lbl + ". DarkEngine pauses new USD trades around it.";
       } else continue;
       if (sched[id] === title) continue;                // already scheduled with this call
       const at = t - lead;

@@ -4,80 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DarkEngine</title>
-<meta name="theme-color" content="#0B3B4F">
+<meta name="theme-color" content="#FFC928">
 <style>
-/* DarkEngine: warm cream ground, deep emerald engine, gold accent, teal for profit, coral for loss. */
-/* Colour themes: Sunset is the default. Menu > Colours switches them. Profit stays green and loss stays red in every theme. */
-/* Aurora is the default */
-:root, [data-theme="aurora"] {
-  --bg: #F2FAF8; --card: #FFFFFF; --line: #CFE8EE; --line-2: #BFE3EE;
-  --ink: #0B3B4F; --ink-2: #2D5566; --muted: #4F7A8C; --dim: #8FB2C0;
-  --em: #19324A; --em-2: #24476A; --em-3: #11698E; --mint: #8FD3E8; --mint-2: #8FD3E8;
-  --gold: #F5A623; --gold-2: #FFD27A; --gold-ink: #3D2600; --gold-soft: #FFF1D6; --gold-txt: #8A5A00;
-  --pos: #0F6E56; --pos-soft: #E1F5EE; --neg: #A32D2D; --neg-soft: #FCEBEB; --neg-2: #F09595;
-  --warn: #854F0B; --warn-soft: #FAEEDA; --warn-line: #EF9F27;
-  --blue-soft: #E0F2F8; --blue: #11698E; --gray-soft: #F1EFE8; --gray: #5F5E5A;
-  --hdr: #0B3B4F; --hdr-ink: #FFFFFF; --hdr-sub: #8FD3E8; --hero: #11698E; --hero-sub: #BDE6F3;
-  --t1: #D8F3EC; --t1f: #0F6E56; --t2: #FFF1D6; --t2f: #8A5A00; --t3: #FCE4EC; --t3f: #993556;
-  --dock: #0B3B4F; --dock-ink: #6C8FA3; --dock-act: #F5A623; --acc: #11698E; --acc-ink: #FFFFFF; --hist: #F5A623; --hist-ink: #3D2600;
-  --r: 16px;
-  --f: "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+/* DarkEngine 6: made for DarkEngine V3.0. The colours are the ones on the chart: blue entry, red stop, green targets. */
+:root, [data-theme="sunflower"] {
+  --bg: #FFFAEA; --card: #FFFFFF; --line: #F3E6BF; --line-2: #E8D59B;
+  --ink: #2B2314; --ink-2: #54482F; --muted: #7A6B48; --dim: #B5A67F;
+  --hdr: #FFC928; --hdr-ink: #2B2314; --hdr-sub: #5E4A10; --tint: #FFF0BF;
+  --acc: #1F5FE0; --acc-ink: #FFFFFF; --mark: #FFC928; --mark-ink: #2B2314;
+  --t1: #DDF7E8; --t1f: #0B6B3F; --t2: #E1ECFF; --t2f: #1A4CB3; --t3: #FFE5DB; --t3f: #A63A12;
+  --pos: #0B7A48; --pos-soft: #DDF7E8; --neg: #C22A3A; --neg-soft: #FFE6E8; --neg-2: #F2A0A8;
+  --blue: #1A4CB3; --blue-soft: #E1ECFF; --warn: #8A5200; --warn-soft: #FFEFD0; --warn-line: #F2B544;
+  --gray: #665D49; --gray-soft: #F4EFE0;
+  --entry: #2962FF; --stop: #F23645; --target: #12A866;
+  --r: 18px; --f: "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
 }
-[data-theme="sunset"] {
-  --hdr: #3A1230; --hdr-ink: #FFFFFF; --hdr-sub: #ED93B1; --hero: #D85A30; --hero-sub: #FAECE7;
-  --t1: #FAECE7; --t1f: #993C1D; --t2: #FBEAF0; --t2f: #993556; --t3: #FAEEDA; --t3f: #854F0B;
-  --dock: #3A1230; --dock-ink: #A07784; --dock-act: #F0997B; --acc: #D85A30; --acc-ink: #FFFFFF; --hist: #3A1230; --hist-ink: #F5C4B3;
-  --bg: #FFF7F2; --card: #FFFFFF; --line: #F3D9D0; --line-2: #EBC3B6;
-  --ink: #3A1230; --ink-2: #5A3344; --muted: #8C5A66; --dim: #C9A3AE;
-  --em: #3A1230; --em-2: #5E2448; --em-3: #D85A30; --mint: #ED93B1; --mint-2: #ED93B1;
-  --gold: #F0997B; --gold-2: #F5C4B3; --gold-ink: #4A1B0C; --gold-soft: #FAECE7; --gold-txt: #993C1D;
-  --pos: #0F6E56; --pos-soft: #E1F5EE; --neg: #A32D2D; --neg-soft: #FCEBEB; --neg-2: #F09595;
-  --warn: #854F0B; --warn-soft: #FAEEDA; --warn-line: #EF9F27;
-  --blue-soft: #FBEAF0; --blue: #993556; --gray-soft: #F1EFE8; --gray: #5F5E5A;
-  --r: 16px;
-  --f: "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+[data-theme="lagoon"] {
+  --bg: #EFFBF9; --line: #CDEBE6; --line-2: #A9DAD2; --ink: #10312D; --ink-2: #2F524D; --muted: #4D726C; --dim: #93B5AF;
+  --hdr: #2ED3BE; --hdr-ink: #0B2B27; --hdr-sub: #0E4A43; --tint: #CFF5EE; --acc: #E2491C; --mark: #2ED3BE; --mark-ink: #0B2B27;
 }
-[data-theme="emerald"] {
-  --hdr: #04342C; --hdr-ink: #FFFFFF; --hdr-sub: #9FE1CB; --hero: #0F6E56; --hero-sub: #C9EEDF;
-  --t1: #E1F5EE; --t1f: #0F6E56; --t2: #FAEEDA; --t2f: #854F0B; --t3: #FAECE7; --t3f: #993C1D;
-  --dock: #04342C; --dock-ink: #5F8F80; --dock-act: #FAC775; --acc: #04342C; --acc-ink: #FAC775; --hist: #EF9F27; --hist-ink: #412402;
-  --bg: #FBF7EF; --card: #FFFFFF; --line: #EADFCB; --line-2: #DCCDB0;
-  --ink: #04342C; --ink-2: #3D4A43; --muted: #8A7451; --dim: #B3A68C;
-  --em: #04342C; --em-2: #085041; --em-3: #0F6E56; --mint: #9FE1CB; --mint-2: #5DCAA5;
-  --gold: #EF9F27; --gold-2: #FAC775; --gold-ink: #412402; --gold-soft: #FAEEDA; --gold-txt: #854F0B;
-  --blue-soft: #E6F1FB; --blue: #185FA5;
+[data-theme="strawberry"] {
+  --bg: #FFF5F4; --line: #FBDAD6; --line-2: #F3BDB6; --ink: #381512; --ink-2: #63332E; --muted: #875650; --dim: #C79D98;
+  --hdr: #FF8E7F; --hdr-ink: #381512; --hdr-sub: #64241C; --tint: #FFDFDA; --acc: #0A7C66; --mark: #FF8E7F; --mark-ink: #381512;
 }
-[data-theme="royal"] {
-  --hdr: #0C2D5C; --hdr-ink: #FFFFFF; --hdr-sub: #85B7EB; --hero: #185FA5; --hero-sub: #B5D4F4;
-  --t1: #E1F5EE; --t1f: #0F6E56; --t2: #E6F1FB; --t2f: #185FA5; --t3: #FAEEDA; --t3f: #854F0B;
-  --dock: #0C2D5C; --dock-ink: #6F86A8; --dock-act: #FAC775; --acc: #185FA5; --acc-ink: #FFFFFF; --hist: #0C2D5C; --hist-ink: #FAC775;
-  --bg: #F3F6FB; --card: #FFFFFF; --line: #DCE4F0; --line-2: #C5D3E8;
-  --ink: #0C2D5C; --ink-2: #2F4A6E; --muted: #5B6B85; --dim: #9AA8BF;
-  --em: #0C2D5C; --em-2: #1D4A8A; --em-3: #185FA5; --mint: #85B7EB; --mint-2: #85B7EB;
-  --gold: #EF9F27; --gold-2: #FAC775; --gold-ink: #412402; --gold-soft: #E6F1FB; --gold-txt: #185FA5;
-  --blue-soft: #E6F1FB; --blue: #185FA5;
-}
-[data-theme="lavender"] {
-  --hdr: #26215C; --hdr-ink: #FFFFFF; --hdr-sub: #CECBF6; --hero: #534AB7; --hero-sub: #CECBF6;
-  --t1: #E1F5EE; --t1f: #0F6E56; --t2: #EEEDFE; --t2f: #534AB7; --t3: #FBEAF0; --t3f: #993556;
-  --dock: #26215C; --dock-ink: #8F88D8; --dock-act: #F4C0D1; --acc: #534AB7; --acc-ink: #FFFFFF; --hist: #D4537E; --hist-ink: #FFFFFF;
-  --bg: #F5F4FF; --card: #FFFFFF; --line: #E2DFF7; --line-2: #CECBF6;
-  --ink: #26215C; --ink-2: #3C3489; --muted: #6B6890; --dim: #AFA9EC;
-  --em: #26215C; --em-2: #3C3489; --em-3: #534AB7; --mint: #CECBF6; --mint-2: #AFA9EC;
-  --gold: #D4537E; --gold-2: #F4C0D1; --gold-ink: #4B1528; --gold-soft: #EEEDFE; --gold-txt: #534AB7;
-  --blue-soft: #E6F1FB; --blue: #185FA5;
-}
-[data-theme="midnight"] {
-  --hdr: #0A0D12; --hdr-ink: #FFFFFF; --hdr-sub: #AFA9EC; --hero: #26215C; --hero-sub: #CECBF6;
-  --t1: #0E2E25; --t1f: #9FE1CB; --t2: #16243A; --t2f: #85B7EB; --t3: #3A1A1A; --t3f: #F09595;
-  --dock: #0A0D12; --dock-ink: #5E6778; --dock-act: #AFA9EC; --acc: #7F77DD; --acc-ink: #FFFFFF; --hist: #26215C; --hist-ink: #FFFFFF;
-  --bg: #12151C; --card: #1B2029; --line: #2A3140; --line-2: #3A4356;
-  --ink: #E8ECF2; --ink-2: #C3CAD6; --muted: #8D97A8; --dim: #5E6778;
-  --em: #1B2029; --em-2: #2A3140; --em-3: #7F77DD; --mint: #9FE1CB; --mint-2: #5DCAA5;
-  --gold: #7F77DD; --gold-2: #AFA9EC; --gold-ink: #FFFFFF; --gold-soft: #1E1C33; --gold-txt: #AFA9EC;
-  --pos: #5DCAA5; --pos-soft: #0E2E25; --neg: #F09595; --neg-soft: #3A1A1A; --neg-2: #F09595;
-  --warn: #FAC775; --warn-soft: #2E2413; --warn-line: #BA7517;
-  --blue-soft: #16243A; --blue: #85B7EB; --gray-soft: #262B35; --gray: #B4B2A9;
+[data-theme="night"] {
+  --bg: #17191C; --card: #22262B; --line: #333941; --line-2: #48505B; --ink: #F1F0EA; --ink-2: #D2D0C6; --muted: #A3A399; --dim: #72756F;
+  --hdr: #22262B; --hdr-ink: #F1F0EA; --hdr-sub: #FFC928; --tint: #3A3420; --acc: #FFC928; --acc-ink: #2B2314;
+  --t1: #14372A; --t1f: #8CE3B8; --t2: #1C2F55; --t2f: #A9C6FF; --t3: #45261B; --t3f: #FFB99E;
+  --pos: #57D79B; --pos-soft: #14372A; --neg: #FF8F99; --neg-soft: #451F25; --neg-2: #A34A55;
+  --blue: #A9C6FF; --blue-soft: #1C2F55; --warn: #FFCB70; --warn-soft: #3D2F14; --warn-line: #8A6420; --gray: #C4C2B8; --gray-soft: #30343A;
+  --entry: #6E97FF; --stop: #FF6673; --target: #3CCB8A;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -88,7 +44,7 @@ h2 { font-size: 19px; } h3 { font-size: 15.5px; }
 p { margin: 0; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent; border: 0; background: none; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .num { font-variant-numeric: tabular-nums; }
 .wrap { max-width: 720px; margin: 0 auto; padding: 0 max(14px, env(safe-area-inset-left, 0px)); }
 .muted { color: var(--muted); } .note { font-size: 12.5px; color: var(--muted); }
@@ -100,53 +56,58 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; border: 0; b
 .stack { display: grid; gap: 12px; padding: 12px 0 8px; }
 .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
 .p-pos { background: var(--pos-soft); color: var(--pos); } .p-neg { background: var(--neg-soft); color: var(--neg); }
-.p-gold { background: var(--gold-soft); color: var(--gold-txt); } .p-gray { background: var(--gray-soft); color: var(--gray); }
-.p-blue { background: var(--blue-soft); color: var(--blue); } .p-em { background: var(--em); color: var(--gold-2); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 11px 16px; font-weight: 600; background: var(--em); color: #fff; }
+.p-gold { background: var(--tint); color: var(--ink); } .p-gray { background: var(--gray-soft); color: var(--gray); }
+.p-blue { background: var(--blue-soft); color: var(--blue); } .p-em { background: var(--mark); color: var(--mark-ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 11px 16px; font-weight: 600; background: var(--acc); color: var(--acc-ink); }
 .btn.gold { background: var(--acc); color: var(--acc-ink); }
 .btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line-2); }
 .btn.wide { width: 100%; }
 .btn[disabled] { opacity: .6; }
 .seg { display: flex; gap: 6px; flex-wrap: wrap; }
-.seg button { padding: 6px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--gold-txt); font-size: 13px; font-weight: 600; }
+.seg button { padding: 6px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--ink-2); font-size: 13px; font-weight: 600; }
 .seg button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
 svg { display: block; }
 
 /* top bar */
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--hdr); color: var(--hdr-ink); border-bottom: 0; }
 .top .wrap { display: flex; align-items: center; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
-.logo { width: 36px; height: 36px; border-radius: 11px; background: var(--gold); display: grid; place-items: center; flex: none; }
+.logo { width: 36px; height: 36px; border-radius: 11px; background: #fff; display: grid; place-items: center; flex: none; }
 .logo svg { width: 22px; height: 22px; }
 .brand b { display: block; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
 .brand span { font-size: 12px; color: var(--hdr-sub); }
 .live { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); display: inline-block; margin-right: 5px; vertical-align: 1px; }
-.live.on { background: #1D9E75; box-shadow: 0 0 0 3px rgba(29,158,117,.25); }
-.live.off { background: var(--neg-2); }
-.iconbtn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: var(--hdr-ink); flex: none; }
+.live.on { background: #0B7A48; }
+.live.off { background: var(--stop); }
+.iconbtn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 0; background: rgba(255,255,255,.35); color: var(--hdr-ink); flex: none; }
 .iconbtn svg { width: 20px; height: 20px; }
 
 /* dock */
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--dock); border-top: 0; padding: 6px max(8px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-around; }
-.dock button { display: grid; justify-items: center; gap: 2px; font-size: 11px; color: var(--dock-ink); padding: 6px 8px; border-radius: 12px; min-width: 58px; font-weight: 600; }
-.dock button svg { width: 22px; height: 22px; }
-.dock button[aria-current="page"] { color: var(--dock-act); background: rgba(255,255,255,.08); }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--line); padding: 6px max(8px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-around; }
+.dock button { display: grid; justify-items: center; gap: 2px; font-size: 11.5px; color: var(--muted); padding: 3px 4px; min-width: 60px; font-weight: 600; }
+.dock button svg { width: 48px; height: 28px; padding: 4px 0; border-radius: 999px; }
+.dock button[aria-current="page"] { color: var(--ink); }
+.dock button[aria-current="page"] svg { background: var(--mark); color: var(--mark-ink); }
 
 /* home */
-.bal { font-size: 26px; font-weight: 700; margin: 2px 0 10px; }
+.bal { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.money { padding: 4px 2px 0; }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.trio > div { border-radius: 13px; padding: 9px 10px; }
-.trio b { display: block; font-size: 15px; margin-top: 2px; }
-.engine { background: var(--em); color: #E1F5EE; border-radius: 18px; padding: 14px; }
-.engine .lb { color: var(--mint); }
-.speedo { display: block; width: 100%; max-width: 240px; height: auto; margin: 2px auto 0; }
+.trio > div { border-radius: 15px; padding: 10px 11px; }
+.trio b { display: block; font-size: 16px; margin-top: 2px; }
+.speedo { display: block; width: 100%; max-width: 230px; height: auto; margin: 4px auto 0; }
+.ladder { display: block; width: 100%; height: auto; margin-top: 10px; }
+.ladder text { font-family: var(--f); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.tps > div { background: var(--bg); border-radius: 13px; padding: 9px 10px; }
+.tps b { display: block; font-size: 17px; }
+.liq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.liq > div { border-radius: 13px; padding: 9px 11px; }
+.liq b { display: block; font-size: 16px; }
 .status { border-radius: 14px; padding: 10px 12px; }
 .connline { display: flex; align-items: center; gap: 8px; border-radius: 12px; padding: 8px 12px; font-size: 13px; background: var(--pos-soft); color: var(--pos); font-weight: 600; }
-.connline i { width: 8px; height: 8px; border-radius: 50%; background: #1D9E75; flex: none; }
-.hero { background: var(--hero); color: #fff; border-radius: var(--r); padding: 14px; }
-.hero .lb { color: var(--hero-sub); }
-.hero .pos { color: #A7F3D0; } .hero .neg { color: #FFC9C9; }
-.histcard { background: var(--hist); color: var(--hist-ink); border-radius: var(--r); padding: 14px; }
-.histcard .lb { color: var(--hist-ink); opacity: .85; }
+.connline i { width: 8px; height: 8px; border-radius: 50%; background: var(--target); flex: none; }
+.histcard { background: var(--mark); color: var(--mark-ink); border-radius: var(--r); padding: 14px; }
+.histcard .lb { color: var(--mark-ink); }
 .status.ok { background: var(--pos-soft); color: var(--pos); }
 .status.bad { background: var(--neg-soft); color: var(--neg); border: 1px solid var(--neg-2); }
 .status.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-line); }
@@ -158,20 +119,19 @@ svg { display: block; }
 .t-ok { background: var(--pos-soft); color: var(--pos); } .t-info { background: var(--blue-soft); color: var(--blue); }
 .swatches { display: grid; gap: 8px; padding: 4px 10px 10px; }
 .swatch { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); text-align: left; }
-.swatch[aria-pressed="true"] { border: 2px solid var(--em-3); }
+.swatch[aria-pressed="true"] { border: 2px solid var(--acc); }
 .swatch i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
-.bar { height: 7px; border-radius: 6px; background: var(--em-2); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--gold); border-radius: 6px; }
-.sw { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--em-3); font-size: 14px; }
+.bar { height: 7px; border-radius: 6px; background: var(--gray-soft); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--acc); border-radius: 6px; }
+.sw { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .sw:last-child { border-bottom: 0; }
-.tog { width: 36px; height: 20px; border-radius: 999px; background: var(--em-3); position: relative; flex: none; }
-.tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--mint-2); }
-.tog.on { background: var(--gold); } .tog.on::after { left: auto; right: 3px; background: #fff; }
+.tog { width: 36px; height: 20px; border-radius: 999px; background: var(--line-2); position: relative; flex: none; }
+.tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); }
+.tog.on { background: var(--target); } .tog.on::after { left: auto; right: 3px; background: #fff; }
 .trade { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .trade:last-child { border-bottom: 0; }
 .banner { border-radius: 14px; padding: 12px 14px; }
 .banner.bad { background: var(--neg-soft); color: var(--neg); }
-.call.buy, .call.sell { color: #fff; }
 
 /* scanner */
 .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -187,13 +147,13 @@ svg { display: block; }
 .nrow .t { font-size: 13px; font-weight: 700; }
 .call { border-radius: 12px; padding: 10px; text-align: center; margin-top: 10px; }
 .call b { display: block; font-size: 20px; letter-spacing: .02em; }
-.call.buy { background: var(--pos); color: #fff; } .call.sell { background: var(--neg); color: #fff; } .call.wait { background: var(--gold-soft); color: var(--gold-txt); }
+.call.buy { background: #0B7A48; color: #fff; } .call.sell { background: #C22A3A; color: #fff; } .call.wait { background: var(--tint); color: var(--ink); }
 .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; text-align: center; }
 .figs div { background: var(--bg); border-radius: 10px; padding: 6px 4px; }
 .figs b { display: block; font-size: 14px; }
 .story img { width: 100%; border-radius: 12px; margin-bottom: 10px; aspect-ratio: 16/9; object-fit: cover; background: var(--gray-soft); }
-.story a { color: var(--em-3); font-weight: 600; font-size: 14px; text-decoration: none; }
-.day { font-size: 12.5px; font-weight: 700; color: var(--gold-txt); margin: 4px 0 -4px; }
+.story a { color: var(--acc); font-weight: 600; font-size: 14px; text-decoration: none; }
+.day { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin: 4px 0 -4px; }
 
 /* alerts */
 .al { display: flex; gap: 11px; align-items: flex-start; }
@@ -207,18 +167,18 @@ svg { display: block; }
 .auth label { display: grid; gap: 5px; font-size: 13px; color: var(--muted); font-weight: 600; }
 .input { width: 100%; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font-size: 15px; }
 .err { color: var(--neg); font-size: 13.5px; } .ok { color: var(--pos); font-size: 13.5px; }
-.link { color: var(--em-3); font-weight: 600; font-size: 14px; }
+.link { color: var(--acc); font-weight: 600; font-size: 14px; }
 
 /* menu + toast */
-.scrim { position: fixed; inset: 0; background: rgba(4,52,44,.25); z-index: 40; }
-.menu { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 58px); right: 12px; z-index: 41; width: min(320px, calc(100vw - 24px)); background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px; box-shadow: 0 12px 30px rgba(4,52,44,.15); display: grid; gap: 2px; }
+.scrim { position: fixed; inset: 0; background: rgba(43,35,20,.35); z-index: 40; }
+.menu { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 58px); right: 12px; z-index: 41; width: min(320px, calc(100vw - 24px)); background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px; box-shadow: 0 12px 30px rgba(43,35,20,.18); display: grid; gap: 2px; }
 .mi { display: flex; align-items: center; gap: 10px; padding: 11px 10px; border-radius: 10px; text-align: left; font-size: 14.5px; }
 .mi:hover { background: var(--bg); }
-.mi svg { width: 18px; height: 18px; color: var(--gold-txt); }
+.mi svg { width: 18px; height: 18px; color: var(--acc); }
 .menu form { display: grid; gap: 8px; padding: 4px 10px 10px; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 50; background: var(--em); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; max-width: calc(100vw - 32px); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 50; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; max-width: calc(100vw - 32px); }
 .switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
-.switch input { width: 22px; height: 22px; accent-color: var(--em); flex: none; }
+.switch input { width: 22px; height: 22px; accent-color: var(--acc); flex: none; }
 ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; }
 .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
 .skel { height: 120px; border-radius: var(--r); background: linear-gradient(90deg, var(--line), var(--bg), var(--line)); background-size: 200% 100%; animation: sk 1.4s infinite; }
@@ -237,7 +197,7 @@ ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14
   <main class="wrap" id="view"></main>
   <nav class="dock" aria-label="Pages">
     <button data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</button>
-    <button data-page="scanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg>Scanner</button>
+    <button data-page="traps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18"/><path d="M4 6l5 6 3 7 3-9 5-5"/></svg>Traps</button>
     <button data-page="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>News</button>
     <button data-page="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Alerts</button>
     <button data-page="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 3"/></svg>History</button>
@@ -249,33 +209,33 @@ ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14
 
 <script>
 /* =====================================================================
-   DarkEngine 5.0 - the phone app for the DarkEngine V2.0 MT5 robot
+   DarkEngine 6.0 - the phone app for the DarkEngine V3.0 MT5 robot (liquidity traps)
    ===================================================================== */
 const FB = { apiKey: "AIzaSyBUsA_mZf0_wMqrL0sOzPrc5mhH4EksD90", project: "eagletracker-ca2ff", db: "https://firestore.googleapis.com" };
-const EA = "DarkEngine V2.1";
-const APP_VER = "5.4";
+const EA = "DarkEngine V3.0";
+const APP_VER = "6.0";
 const SUPPORT = "chokalamiles@gmail.com";
 const THEMES = [
-  ["aurora", "Aurora", ["#0B3B4F", "#11698E", "#F5A623"]],
-  ["sunset", "Sunset", ["#3A1230", "#F0997B", "#FFF7F2"]], ["emerald", "Emerald and gold", ["#04342C", "#EF9F27", "#FBF7EF"]],
-  ["royal", "Royal blue", ["#0C2D5C", "#EF9F27", "#F3F6FB"]], ["lavender", "Lavender", ["#26215C", "#D4537E", "#F5F4FF"]],
-  ["midnight", "Midnight (dark)", ["#0A0D12", "#EF9F27", "#1B2029"]],
+  ["sunflower", "Sunflower", ["#FFC928", "#1F5FE0", "#FFFAEA"]], ["lagoon", "Lagoon", ["#2ED3BE", "#E2491C", "#EFFBF9"]],
+  ["strawberry", "Strawberry", ["#FF8E7F", "#0A7C66", "#FFF5F4"]], ["night", "Night (dark)", ["#22262B", "#FFC928", "#17191C"]],
 ];
 function applyTheme(id) {
   const t = THEMES.find(x => x[0] === id) || THEMES[0];
   document.documentElement.setAttribute("data-theme", t[0]);
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--hdr").trim() || t[2][0]);
-  try { localStorage.setItem("de5:theme2", JSON.stringify(t[0])); } catch (e) {}
+  try { localStorage.setItem("de6:theme", JSON.stringify(t[0])); } catch (e) {}
 }
+function themeId() { try { return JSON.parse(localStorage.getItem("de6:theme")) || "sunflower"; } catch (e) { return "sunflower"; } }
 // Automatic colours: a new theme every time the app opens or someone signs in
-function autoTheme() { try { const v = localStorage.getItem("de5:themeAuto"); return v === null ? true : JSON.parse(v); } catch (e) { return true; } }
-function setAutoTheme(on) { try { localStorage.setItem("de5:themeAuto", JSON.stringify(!!on)); } catch (e) {} }
+function autoTheme() { try { const v = localStorage.getItem("de6:themeAuto"); return v === null ? true : JSON.parse(v); } catch (e) { return true; } }
+function setAutoTheme(on) { try { localStorage.setItem("de6:themeAuto", JSON.stringify(!!on)); } catch (e) {} }
 function nextTheme() {
-  let cur = "aurora"; try { cur = JSON.parse(localStorage.getItem("de5:theme2")) || "aurora"; } catch (e) {}
+  let cur = "sunflower"; try { cur = JSON.parse(localStorage.getItem("de6:theme")) || "sunflower"; } catch (e) {}
+  if (!localStorage.getItem("de6:theme")) { applyTheme("sunflower"); return; }
   const pool = THEMES.filter(t => t[0] !== cur);
   applyTheme(pool[Math.floor(Math.random() * pool.length)][0]);
 }
-const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--hdr)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
+const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14.5h18" stroke="#F23645"/><path d="M3.5 6l5 6 3 8 3.2-10L20.5 4" stroke="#2962FF"/></svg>';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = {
@@ -285,7 +245,7 @@ const store = {
 const A = {
   user: store.get("auth", null), mode: "in", err: "", ok: "", busy: false, form: { email: "", pass: "" },
   accounts: null, sel: store.get("acct", null), loadErr: "", sample: false, sig: "",
-  page: (p => ["home", "scanner", "news", "alerts", "history"].includes(p) ? p : "home")(store.get("page", "home")),
+  page: (p => ["home", "traps", "news", "alerts", "history"].includes(p) ? p : "home")(store.get("page", "home")),
   newsTab: store.get("newsTab", "cal"), hist: store.get("hist", "day"), q: "",
   atab: store.get("atab", "alerts"), logf: "all",
   world: store.get("world", { items: [], t: 0 }), worldBusy: false, worldErr: "", pdfBusy: false, menu: null,
@@ -380,7 +340,7 @@ function runner(event, details) { if (!isNative()) return Promise.resolve(null);
 function saveSeen() { store.set("seen", [...NOTIF.seen].slice(-600)); store.set("sched", NOTIF.sched); }
 async function initNotif(ask) {
   if (!isNative()) { NOTIF.perm = "web"; return; }
-  try { await nat("LocalNotifications", "createChannel", { id: "de_alerts", name: "DarkEngine alerts", description: "Trades, news predictions and engine alerts", importance: 5, visibility: 1, vibration: true, lights: true, lightColor: "#EF9F27" }); } catch (e) {}
+  try { await nat("LocalNotifications", "createChannel", { id: "de_alerts", name: "DarkEngine alerts", description: "Trades, news predictions and engine alerts", importance: 5, visibility: 1, vibration: true, lights: true, lightColor: "#FFC928" }); } catch (e) {}
   try { NOTIF.perm = (await nat("LocalNotifications", "checkPermissions")).display; } catch (e) { NOTIF.perm = "unavailable"; }
   if (ask && /prompt/.test(NOTIF.perm) && !store.get("asked", false)) { store.set("asked", true); await askPermission(); }
   const st = await runner("getState");
@@ -396,7 +356,7 @@ function pushAuth() {
   if (!A.user || A.sample) return runner("clearAuth");
   return runner("saveAuth", { apiKey: FB.apiKey, project: FB.project, uid: A.user.uid, refreshToken: A.user.refreshToken, prefs: NOTIF.prefs });
 }
-const DECO = { channelId: "de_alerts", smallIcon: "ic_stat_de", iconColor: "#F0997B", autoCancel: true };
+const DECO = { channelId: "de_alerts", smallIcon: "ic_stat_de", iconColor: "#FFC928", autoCancel: true };
 async function postNow(list) {
   if (!list.length || !isNative() || NOTIF.perm !== "granted") return;
   try { await nat("LocalNotifications", "schedule", { notifications: list.map(n => ({ ...DECO, ...n })) }); } catch (e) {}
@@ -411,14 +371,15 @@ async function processAlerts(accs) {
   const done = new Set();
   for (const acc of Object.values(accs)) {
     const tz = tzOf(acc), lead = ((acc.engine && acc.engine.predMin) || 10) * 60000;
-    for (const p of acc.positions || []) {
-      if (p.id == null) continue;
-      const id = hid("pos:" + acc.login + ":" + p.id);
-      if (NOTIF.seen.has(id)) continue;
-      NOTIF.seen.add(id); marked.push(id);
+    for (const g of signalGroups(acc)) {
+      const p = g.list[0], fresh = g.list.filter(x => x.id != null && !NOTIF.seen.has(hid("pos:" + acc.login + ":" + x.id)));
+      if (!fresh.length) continue;
+      const id = hid("pos:" + acc.login + ":" + fresh[0].id), started = fresh.length < g.list.length;
+      for (const x of fresh) { const k = hid("pos:" + acc.login + ":" + x.id); NOTIF.seen.add(k); marked.push(k); }
+      if (started) continue;                                // this signal was already announced
       if (!first && NOTIF.prefs.trades && p.t && now - p.t * 1000 < 6 * 3600000) {
-        const d = (String(p.open).split(".")[1] || "").length || 2, f = v => v ? (+v).toFixed(d) : "none";
-        post.push({ id, title: `DarkEngine ${p.side === "buy" ? "BUY" : "SELL"} ${p.sym}`, body: `${(+p.vol).toFixed(2)} lots at ${f(p.open)} · SL ${f(p.sl)} · TP ${f(p.tp)}${p.strat ? " · " + p.strat : ""}` });
+        const d = Math.max(2, ...[p.open, p.sl, ...g.list.map(x => x.tp)].map(decs)), f = v => v ? (+v).toFixed(d) : "none";
+        post.push({ id, title: `${p.side === "buy" ? "BUY" : "SELL"} ${p.sym}: ${g.list.length} position${g.list.length > 1 ? "s" : ""} opened`, body: `Entry ${f(p.open)} · SL ${f(p.sl)} · ${g.list.map(x => "TP" + x.tpn + " " + f(x.tp)).join(" · ")}` });
       }
     }
     for (const ev of acc.events || []) {
@@ -439,7 +400,6 @@ async function processAlerts(accs) {
       const id = hid("news:" + n.t + ":" + n.cur + ":" + n.name); if (done.has(id)) continue; done.add(id);
       let txt = null;
       if (n.pr && NOTIF.prefs.preds) txt = predText(n, tz);
-      else if (n.filt && NOTIF.prefs.news) txt = { title: `${n.cur} news in ${left(Math.min(lead, t - now))}`, body: `${n.name} at ${tzTime(n.t, tz)} ${tzLbl(tz)}. DarkEngine pauses new USD trades around it.` };
       if (!txt) continue;
       const sig = txt.title, at = t - lead;
       if (NOTIF.sched[id] === sig) continue;              // already scheduled with the same call
@@ -458,7 +418,7 @@ async function testAlert() {
   if (!isNative()) { toast("Test alerts work in the Android app."); return; }
   if (NOTIF.perm !== "granted") await askPermission();
   if (NOTIF.perm !== "granted") { toast("Alerts are blocked. Allow them in Android settings."); return; }
-  await postNow([{ id: 7, title: "USD Non-Farm Payrolls: XAUUSD BUY", body: "Test alert: this is how a news prediction shows 10 minutes before the release." }]);
+  await postNow([{ id: 7, title: "BUY XAUUSD: 3 positions opened", body: "Test alert: a new trap shows here with its entry, SL, TP1, TP2 and TP3." }]);
   toast("Test alert sent");
 }
 
@@ -474,11 +434,36 @@ async function loadAccounts() {
     const sig = JSON.stringify(out);
     A.loadErr = "";
     if (sig === A.sig && A.accounts) { renderTop(); return; }
-    A.sig = sig; A.accounts = out;
-    processAlerts(out);
+    A.sig = sig; A.accounts = onlyTraps(out);
+    processAlerts(A.accounts);
   } catch (e) { A.loadErr = e.message || "Could not load your accounts. Check your internet."; }
   if (A.user && !busyInput()) render();
 }
+// keeps the V3.0 accounts; if another DarkEngine still runs, only its news predictions are borrowed
+function onlyTraps(all) {
+  const out = {}, calls = [];
+  A.others = 0;
+  for (const [k, a] of Object.entries(all)) {
+    if (a.engine && a.engine.kind === "trap") out[k] = a;
+    else { A.others++; if (a.engine) for (const n of a.news || []) if (n.pr) calls.push([n, a.engine]); }
+  }
+  for (const a of Object.values(out)) {
+    a.news = a.news || [];
+    for (const [n, e] of calls) {
+      const m = a.news.find(x => x.t === n.t && x.cur === n.cur && x.name === n.name);
+      if (m) m.pr = n.pr; else a.news.push({ ...n, filt: false });
+      a.engine.predMin = e.predMin; a.engine.predN = e.predN; a.engine.predHit = e.predHit;
+    }
+  }
+  return out;
+}
+// positions (or closed trades) that came from the same trap, TP1 first
+function groupSignals(list) {
+  const g = {};
+  for (const p of list || []) { const k = p.sig ? p.sym + p.sig : p.sym + p.side + (p.sl || p.t); (g[k] = g[k] || { key: k, sym: p.sym, side: p.side, sig: p.sig, list: [] }).list.push(p); }
+  return Object.values(g).map(x => { x.list.sort((a, b) => (a.tpn || 0) - (b.tpn || 0)); x.pl = x.list.reduce((a, p) => a + (+p.pl || 0), 0); x.t = Math.max(...x.list.map(p => p.t || 0)); return x; }).sort((a, b) => b.t - a.t);
+}
+const signalGroups = acc => groupSignals(acc.positions);
 const busyInput = () => document.activeElement && document.activeElement.matches("input,select");
 function currentAcct() {
   const ids = Object.keys(A.accounts || {}); if (!ids.length) return null;
@@ -488,50 +473,43 @@ function currentAcct() {
 
 /* ---------- sample data for the preview ---------- */
 function sampleAccounts() {
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const tz = 3, ch = 23, now = Date.now(), nowS = Math.floor(now / 1000), days = {}, deals = [];
-  const syms = ["XAUUSD", "BTCUSD", "EURUSD", "GBPJPY", "US30", "Volatility 75 Index"], strats = ["Phase C Test 2H", "LPS 4H", "LPSY 2H", "Phase E 4H", "Phase C Test 4H"], hows = ["tp", "tp", "sl", "tp", "ea", "tp", "sl"];
-  let bal = 12000;
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const tz = 3, ch = 23, now = Date.now(), nowS = Math.floor(now / 1000), days = {}, deals = [], tps = [0, 1, 2].map(() => ({ n: 0, w: 0, pl: 0 }));
+  const syms = ["XAUUSD", "XAUUSD", "BTCUSD", "Volatility 75 Index"];
+  let bal = 2000;
   for (let i = 40; i >= 0; i--) {
     const key = bizKey(now - i * 86400000, tz, ch), wd = keyDate(key).getUTCDay();
-    if (wd === 0 || wd === 6) continue;
-    const n = Math.floor(rnd() * 3); let pl = 0, w = 0;
-    for (let k = 0; k < n; k++) {
-      const how = hows[Math.floor(rnd() * hows.length)], x = how === "tp" ? 50 + rnd() * 150 : how === "sl" ? -(40 + rnd() * 70) : (rnd() - 0.3) * 40;
-      pl += x; if (x >= 0) w++;
-      deals.push({ t: Math.floor(keyDate(key).getTime() / 1000) + 6 * 3600 + k * 7000, id: 900000 + deals.length, sym: syms[Math.floor(rnd() * syms.length)], side: rnd() < 0.5 ? "buy" : "sell", vol: 0.1, pl: +x.toFixed(2), price: 0, strat: strats[Math.floor(rnd() * strats.length)], how, ea: EA });
+    if (wd === 0 || wd === 6 || rnd() < 0.35) continue;
+    const best = Math.floor(rnd() * 4), risk = 12 + rnd() * 10, sym = syms[Math.floor(rnd() * 4)], side = rnd() < 0.5 ? "buy" : "sell", sig = Math.floor(Math.min(now / 1000 - 9000, keyDate(key).getTime() / 1000 + 5 * 3600));
+    let pl = 0, w = 0;
+    for (let k = 1; k <= 3; k++) {
+      const win = k <= best, x = win ? risk * k : -risk; pl += x; if (win) w++;
+      tps[k - 1].n++; tps[k - 1].pl += x; if (win) tps[k - 1].w++;
+      deals.push({ t: win ? sig + k * 2400 : sig + 8000, id: 900000 + deals.length, sym, side, vol: 0.02, pl: +x.toFixed(2), strat: "Trap TP" + k + " M15", tpn: k, sig, how: win ? "tp" : "sl", ea: EA });
     }
-    days[key] = { pl: +pl.toFixed(2), pct: +(pl / bal * 100).toFixed(2), start: +bal.toFixed(2), end: +(bal + pl).toFixed(2), n, w };
+    days[key] = { pl: +pl.toFixed(2), pct: +(pl / bal * 100).toFixed(2), start: +bal.toFixed(2), end: +(bal + pl).toFixed(2), n: 3, w };
     bal += pl;
   }
+  const sig = nowS - 4200, tk = bizKey(now, tz, ch), t0 = days[tk] || (days[tk] = { pl: 0, pct: 0, start: +bal.toFixed(2), end: 0, n: 0, w: 0 });
+  t0.pl = +(t0.pl + 30.1).toFixed(2); t0.n++; t0.w++; bal += 30.1; t0.end = +bal.toFixed(2); t0.pct = +(t0.pl / t0.start * 100).toFixed(2); tps[0].n++; tps[0].w++; tps[0].pl += 30.1;
+  deals.push({ t: nowS - 900, id: 990001, sym: "XAUUSD", side: "buy", vol: 0.02, pl: 30.1, strat: "Trap TP1 M15", tpn: 1, sig, how: "tp", ea: EA });
   const today = bizKey(now, tz, ch), prev = bizKey(now - 86400000, tz, ch), wk = monKey(today), pwk = monKey(new Date(keyDate(wk).getTime() - 86400000).toISOString().slice(0, 10)), mo = today.slice(0, 7);
   const pmo = new Date(Date.UTC(+mo.slice(0, 4), +mo.slice(5) - 2, 1)).toISOString().slice(0, 7), ks = Object.keys(days);
   const per = (key, keys) => { const s = keys.reduce((a, k) => { const d = days[k]; if (d) { a.pl += d.pl; a.n += d.n; a.w += d.w; } return a; }, { pl: 0, n: 0, w: 0 }); return { key, pl: +s.pl.toFixed(2), n: s.n, w: s.w }; };
   const pnl = { tz, closeHour: ch, since: nowS - 40 * 86400, day: per(today, [today]), prevDay: per(prev, [prev]), week: per(wk, ks.filter(k => monKey(k) === wk)), prevWeek: per(pwk, ks.filter(k => monKey(k) === pwk)), month: per(mo, ks.filter(k => k.startsWith(mo))), prevMonth: per(pmo, ks.filter(k => k.startsWith(pmo))) };
-  const news = [
-    { t: nowS + 50 * 60, cur: "USD", name: "Nonfarm Payrolls", imp: 3, fam: "NFP", filt: true, u: "k", fc: 180, prev: 227, pr: { sym: "XAUUSD", side: "BUY", conf: 64, n: 22, fin: false, at: nowS - 120, hit: -1, why: "Forecast 180k vs previous 227k: weaker for USD. Beat its forecast 11 of 24 times. This call was right 14 of 22 past releases." } },
-    { t: nowS + 4 * 3600, cur: "EUR", name: "ECB Press Conference", imp: 3 },
-    { t: nowS + 7 * 3600, cur: "CAD", name: "Unemployment Rate", imp: 2, u: "%", fc: 6.6, prev: 6.5 },
-    { t: nowS + 26 * 3600, cur: "GBP", name: "CPI y/y", imp: 3, u: "%", fc: 2.6, prev: 2.3 },
-    { t: nowS - 5 * 3600, cur: "USD", name: "Core PPI m/m", imp: 3, fam: "PPI", filt: true, u: "%", fc: 0.2, act: 0.4, prev: 0.1, pr: { sym: "XAUUSD", side: "SELL", conf: 58, n: 19, fin: true, at: nowS - 5 * 3600 - 600, hit: 1, why: "Forecast 0.2% vs previous 0.1%: better for USD." } },
+  const sl = 4189.59, tp = [4220.19, 4235.49, 4250.79];
+  const news = [{ t: nowS + 50 * 60, cur: "USD", name: "Nonfarm Payrolls", imp: 3, u: "k", fc: 180, prev: 227 }, { t: nowS + 4 * 3600, cur: "EUR", name: "ECB Press Conference", imp: 3 }, { t: nowS + 7 * 3600, cur: "CAD", name: "Unemployment Rate", imp: 2, u: "%", fc: 6.6, prev: 6.5 }, { t: nowS - 5 * 3600, cur: "USD", name: "Core PPI m/m", imp: 3, u: "%", fc: 0.2, act: 0.4, prev: 0.1 }];
+  const scanner = [
+    { s: "XAUUSD", r: true, tf: "M15", o2: 1, n: 2, dg: 2, px: 4227.4, bsl: 4262.1, bslTaken: false, ssl: 4204.32, sslTaken: true, sig: { t: sig, dir: 1, e: 4204.89, sl, tp } },
+    { s: "BTCUSD", r: true, tf: "H1", o2: -1, n: 0, dg: 2, px: 96120.5, bsl: 97840, bslTaken: true, ssl: 95210, sslTaken: false, sig: { t: nowS - 90000, dir: -1, e: 97610, sl: 98240, tp: [96980, 96350, 95720] } },
   ];
-  const scanner = syms.concat(["USDJPY", "AUDUSD", "NAS100", "Step Index"]).map((s, i) => ({ s, r: true, p2: "-ABCDE"[i % 6], d2: i % 3 === 0 ? 1 : i % 3 === 1 ? -1 : 0, o2: i % 4 === 0 ? 1 : i % 4 === 1 ? -1 : 0, p4: "BCADE-"[i % 6], d4: i % 2 ? 1 : -1, o4: i % 5 === 0 ? 1 : 0, n: i < 2 ? 1 : 0, news: s === "USDJPY", st: i < 2 ? "BUY 0.10 @ 2641.20 (Phase C Test 2H)" : "ON - Test + LPS/LPSY + Phase E" }));
-  const events = [
-    { t: nowS - 900, k: "open", sym: "XAUUSD", txt: "Buy XAUUSD | Phase C Test 2H | 0.10 lot | risk 1.0%" },
-    { t: nowS - 3600, k: "be", sym: "BTCUSD", txt: "Break-even set on sell BTCUSD - price is 50% of the way to TP" },
-    { t: nowS - 7000, k: "skip", sym: "EURUSD", txt: "Skipped: total open risk would be 104.0% (max 100%)" },
-    { t: nowS - 5 * 3600 - 600, k: "pred", sym: "XAUUSD", txt: "USD Core PPI m/m in 10 min: XAUUSD SELL (58%)" },
-    { t: nowS - 1200, k: "rej", sym: "XAUUSD", txt: "Buy XAUUSD 0.50 lot rejected (Phase C Test 2H): 10019 No money" },
-    { t: nowS - 9000, k: "disc", sym: "", txt: "Broker connection lost - no new trades until it reconnects" },
-    { t: nowS - 8880, k: "conn", sym: "", txt: "Broker reconnected" },
-    { t: nowS - 12 * 3600, k: "info", sym: "XAUUSD", txt: "DarkEngine V2.0 started: scanning 48 pairs on 2H + 4H" },
-  ];
-  return { "52001234": { v: 3, login: 52001234, server: "Exness-MT5Real8", broker: "Exness", name: "Sample account", currency: "USD", leverage: 500, demo: false,
-    balance: +bal.toFixed(2), equity: +(bal + 131.55).toFixed(2), margin: 121.5, floating: 131.55, updated: nowS - 20, today,
-    pnl, days, news, scanner, events, conn: { broker: true, algo: true, acct: true, ping: 48, since: nowS - 8880 },
-    engine: { name: EA, tf: "H1", ovr: "H4", risk: 2, maxPos: 1, openRisk: 4, capSingle: 100, capTotal: 100, be: false, beR: 1, trail: false, strat: { test: true, sos: true, lps: true, e: true }, ms: true, news: true, predict: true, predMin: 10, predN: 31, predHit: 19, trade: true, expired: false, expiry: "", support: SUPPORT },
-    positions: [{ id: 880001, t: nowS - 900, sym: "XAUUSD", side: "buy", vol: 0.1, open: 2641.2, sl: 2628.4, tp: 2667.8, pl: 96.4, strat: "Phase C Test 2H" }, { id: 880002, t: nowS - 7200, sym: "BTCUSD", side: "sell", vol: 0.02, open: 97310, sl: 97310, tp: 95100, pl: 35.15, strat: "LPSY 4H" }],
-    deals: deals.slice(-60).reverse() } };
+  const ev = (d, k, sym, txt) => ({ t: nowS - d, k, sym, txt });
+  const events = [1, 2, 3].map(k => ev(3300, "open", "XAUUSD", `Buy XAUUSD - Trap TP${k} M15 - 0.02 lot - risk 1.5%`)).concat([ev(20000, "rej", "BTCUSD", "Sell BTCUSD 0.50 lot rejected (TP1): 10019 No money"), ev(29000, "disc", "", "Broker connection lost - no new trades until it reconnects"), ev(28880, "conn", "", "Broker reconnected"), ev(60000, "info", "XAUUSD", "DarkEngine V3.0 started on XAUUSD M15")]);
+  return { "52001234-V3": { v: 3, login: "52001234-V3", server: "Deriv-Demo", broker: "Deriv", name: "Sample account", currency: "USD", leverage: 500, demo: true,
+    balance: +bal.toFixed(2), equity: +(bal + 89.2).toFixed(2), margin: 34.5, floating: 89.2, updated: nowS - 8, today, pnl, days, tps, news, scanner, events, conn: { broker: true, algo: true, acct: true, ping: 48, since: nowS - 28880 },
+    engine: { name: EA, kind: "trap", tf: "M15", risk: 1, maxPos: 3, openRisk: 3, capTotal: 100, be: false, beR: 1, sw: [["Liquidity trap", true], ["Volume confirmation", true], ["EMA trend filter", false]], predict: false, trade: true },
+    positions: [2, 3].map(k => ({ id: 880000 + k, t: sig + 900, sym: "XAUUSD", side: "buy", vol: 0.02, open: 4205.1, sl, tp: tp[k - 1], pl: 44.6, strat: `Trap TP${k} M15`, tpn: k, sig })),
+    deals: deals.sort((a, b) => b.t - a.t).slice(0, 90) } };
 }
 
 /* ---------- pieces ---------- */
@@ -540,30 +518,70 @@ function gauge(risk) {
   const v = Math.max(0, Math.min(50, +risk || 0)), cx = 100, cy = 95, r = 72;
   const pt = (x, rr) => { const t = (135 + x / 50 * 270) * Math.PI / 180; return [cx + rr * Math.cos(t), cy + rr * Math.sin(t)]; };
   const arc = (a, b, col) => { const [x1, y1] = pt(a, r), [x2, y2] = pt(b, r), lg = (b - a) / 50 * 270 > 180 ? 1 : 0; return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${lg} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="10" fill="none"/>`; };
-  let h = arc(0, 10, "#5DCAA5") + arc(10, 25, "#FAC775") + arc(25, 50, "#E24B4A");
+  let h = arc(0, 10, "var(--target)") + arc(10, 25, "var(--mark)") + arc(25, 50, "var(--stop)");
   for (let x = 0; x <= 50; x += 5) {
     const [ox, oy] = pt(x, r - 9), [ix, iy] = pt(x, r - (x % 10 === 0 ? 19 : 14));
-    h += `<line x1="${ox.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" style="stroke:var(--gold-2)" stroke-width="${x % 10 === 0 ? 2 : 1}"/>`;
-    if (x % 10 === 0 && x > 0) { const [lx, ly] = pt(x, r + 15); h += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" font-size="12" font-weight="600" style="fill:var(--mint)" text-anchor="middle">${x}</text>`; }
+    h += `<line x1="${ox.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" style="stroke:var(--line-2)" stroke-width="${x % 10 === 0 ? 2 : 1}"/>`;
+    if (x % 10 === 0 && x > 0) { const [lx, ly] = pt(x, r + 15); h += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" font-size="12" font-weight="600" style="fill:var(--muted)" text-anchor="middle">${x}</text>`; }
   }
   const [nx, ny] = pt(v, r - 16), txt = risk ? (v % 1 ? v.toFixed(1) : v) + "%" : "-";
-  h += `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" style="stroke:var(--gold)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" style="fill:var(--gold)"/><circle cx="${cx}" cy="${cy}" r="4" style="fill:var(--em)"/>`;
-  h += `<text x="${cx}" y="${cy + 38}" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">${txt}</text><text x="${cx}" y="${cy + 56}" font-size="11" style="fill:var(--mint)" text-anchor="middle">per position</text>`;
-  return `<svg class="speedo" viewBox="-14 -6 228 166" role="img" aria-label="Risk level ${v}% of a 50% maximum">${h}</svg>`;
+  h += `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" style="stroke:var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" style="fill:var(--ink)"/><circle cx="${cx}" cy="${cy}" r="4" style="fill:var(--card)"/>`;
+  h += `<text x="${cx}" y="${cy + 38}" font-size="24" font-weight="700" style="fill:var(--ink)" text-anchor="middle">${txt}</text><text x="${cx}" y="${cy + 56}" font-size="11" style="fill:var(--muted)" text-anchor="middle">per position</text>`;
+  return `<svg class="speedo" viewBox="-14 -6 228 174" role="img" aria-label="Risk level ${v}% of a 50% maximum">${h}</svg>`;
 }
 const tog = on => `<span class="tog${on ? " on" : ""}" role="img" aria-label="${on ? "On" : "Off"}"></span>`;
-function phasePill(p, o, d) {
-  if (!p || p === "-") return `<span class="ph" style="background:var(--gray-soft);color:var(--dim)">-</span>`;
-  const st = o > 0 ? "background:var(--pos-soft);color:var(--pos)" : o < 0 ? "background:var(--neg-soft);color:var(--neg)" : d > 0 ? "background:#F1F8F4;color:var(--em-3);border:1px dashed var(--mint-2)" : d < 0 ? "background:#FDF5F1;color:var(--neg);border:1px dashed var(--neg-2)" : "background:var(--gray-soft);color:var(--gray)";
-  return `<span class="ph" style="${st}">${esc(p)}</span>`;
+const fx = (v, d) => (+v).toFixed(d == null ? 2 : d);
+const decs = v => (String(v).split(".")[1] || "").length;
+// The trap as it is drawn on the chart: highest price on top, one row per level.
+// state[k]: "open", "won", "lost" or "" for TP k+1
+function ladder(L, state) {
+  const buy = L.dir > 0, d = L.dg, W = 340, gap = 40, top = 24;
+  let rows = [{ n: "SL", p: L.sl, c: "--stop" }, { n: "Entry", p: L.e, c: "--entry" }].concat(L.tp.map((p, i) => ({ n: "TP" + (i + 1), p, c: "--target", st: state[i] || "" })));
+  if (buy) rows.reverse();
+  rows.forEach((x, i) => x.y = top + i * gap);
+  const H = top * 2 + gap * (rows.length - 1), at = n => rows.find(x => x.n === n).y, last = rows.find(x => x.n === "TP" + L.tp.length).y;
+  const zone = (a, b, c) => `<rect x="62" y="${Math.min(a, b)}" width="190" height="${Math.abs(a - b)}" style="fill:var(${c});opacity:.12"/>`;
+  let h = zone(at("SL"), at("Entry"), "--stop") + zone(at("Entry"), last, "--target");
+  for (const x of rows) {
+    const done = x.st === "won" ? " reached" : x.st === "lost" ? " closed" : "";
+    h += `<line x1="62" y1="${x.y}" x2="252" y2="${x.y}" style="stroke:var(${x.c})" stroke-width="${x.n === "Entry" || x.n === "SL" ? 3 : 2}" ${done ? 'stroke-dasharray="4 4"' : ""}/>
+      <text x="0" y="${x.y + 5}" font-weight="700" style="fill:var(--ink)">${x.n}</text><text x="${W}" y="${x.y + 5}" text-anchor="end" style="fill:var(--ink)">${fx(x.p, d)}</text>`;
+    if (done) h += `<text x="68" y="${x.y - 6}" style="font-size:12px;fill:var(--ink-2)">${done.trim()}</text>`;
+  }
+  if (L.px) {
+    // position of the live price between the two nearest levels
+    let y = L.px >= rows[0].p ? rows[0].y - 12 : rows[rows.length - 1].y + 12;
+    for (let i = 0; i < rows.length - 1; i++) { const a = rows[i], b = rows[i + 1]; if (L.px <= a.p && L.px >= b.p && a.p > b.p) y = a.y + (a.p - L.px) / (a.p - b.p) * gap; }
+    const t = fx(L.px, d), w = t.length * 7.6 + 16;
+    h += `<rect x="${(200 - w / 2).toFixed(1)}" y="${(y - 11).toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="11" style="fill:var(--ink)"/><text x="200" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-weight="700" style="fill:var(--bg)">${t}</text>`;
+  }
+  return `<svg class="ladder" viewBox="0 0 ${W} ${H}" role="img" aria-label="${buy ? "Buy" : "Sell"} trap: entry ${fx(L.e, d)}, stop ${fx(L.sl, d)}, targets ${L.tp.map(p => fx(p, d)).join(", ")}${L.px ? ", price now " + fx(L.px, d) : ""}">${h}</svg>`;
+}
+// what happened to each target of one signal
+function tpState(acc, sym, sig, open) {
+  return [1, 2, 3].map(k => {
+    if ((open || []).some(p => p.tpn === k)) return "open";
+    const d = sig && (acc.deals || []).find(x => x.sym === sym && x.sig === sig && x.tpn === k);
+    return d ? (d.how === "tp" ? "won" : "lost") : "";
+  });
+}
+function openTrap(acc, g) {
+  const p = g.list[0], c = (acc.scanner || []).find(x => x.s === g.sym && x.sig && x.sig.t === g.sig), any = c || (acc.scanner || []).find(x => x.s === g.sym) || {};
+  let L = null;
+  if (c) L = { dir: c.sig.dir, e: c.sig.e, sl: c.sig.sl, tp: c.sig.tp, px: c.px, dg: c.dg };
+  else if (p.sl && g.list.every(x => x.tp)) L = { dir: g.side === "buy" ? 1 : -1, e: p.open, sl: p.sl, tp: g.list.map(x => x.tp), px: any.px, dg: any.dg != null ? any.dg : Math.max(...[p.open, p.sl, ...g.list.map(x => x.tp)].map(decs)) };
+  const st = c ? tpState(acc, g.sym, g.sig, g.list) : [], moved = c && Math.abs(p.sl - c.sig.sl) > Math.abs(c.sig.e - c.sig.sl) * 0.05;
+  return `<div class="card"><div class="row"><h2>${esc(g.sym)}</h2><span class="pill ${g.side === "buy" ? "p-pos" : "p-neg"}">${g.side === "buy" ? "Buy trap" : "Sell trap"}</span><span class="sp"></span><b class="num ${cls(g.pl)}" style="font-size:19px">${signed(g.pl)}</b></div>
+    ${L ? ladder(L, st) : ""}
+    <div class="lb" style="margin-top:8px">${g.list.map(x => "TP" + x.tpn).join(", ")} open · ${(+p.vol).toFixed(2)} lot each · ${p.t ? esc(ago(p.t * 1000)) : ""}${moved ? ` · SL now ${fx(p.sl, L.dg)}` : ""}</div></div>`;
 }
 function emptyState() {
   if (A.accounts === null) return A.loadErr ? `<div class="stack"><div class="card"><h3>Could not load your accounts</h3><p class="muted" style="margin:6px 0 12px">${esc(A.loadErr)}</p><button class="btn" id="btn-reload">Try again</button></div></div>` : `<div class="stack"><div class="skel"></div><div class="skel" style="height:260px"></div></div>`;
-  return `<div class="stack"><div class="card"><h2>Link your MT5 account</h2><p class="muted" style="margin:6px 0 12px">Nothing has synced yet. Follow these steps once.</p>${linkSteps()}</div></div>`;
+  return `<div class="stack"><div class="card"><h2>Link DarkEngine V3.0</h2><p class="muted" style="margin:6px 0 12px">${A.others ? "An older DarkEngine is linked, but this app shows V3.0 only. " : ""}No V3.0 chart has synced yet. Follow these steps once.</p>${linkSteps()}</div></div>`;
 }
 function linkSteps() {
   return `<ol class="steps">
-    <li>Attach <b>${EA}</b> to one chart in MT5 (any timeframe). It scans and trades every Market Watch pair by itself.</li>
+    <li>Attach <b>${EA}</b> to the chart you want it to trade. For more pairs, attach it to more charts.</li>
     <li>In the EA inputs, under <b>DarkEngine App</b>, type the same <b>email and password</b> you use here.</li>
     <li>In MT5 open <b>Tools → Options → Expert Advisors</b>, tick <b>Allow WebRequest</b> and add:<br><span class="mono">https://identitytoolkit.googleapis.com</span><br><span class="mono">${esc(FB.db)}</span></li>
     <li>Within a minute the EA dashboard shows <b>linked</b> and your account appears here.</li>
@@ -588,61 +606,51 @@ function statusCards(acc) {
   if (!out.length && c) out.push(`<div class="connline"><i></i>Broker connected · Algo Trading on${c.ping ? " · " + c.ping + " ms" : ""}</div>`);
   return out.join("");
 }
+function targetTiles(acc) {
+  const T = acc.tps || []; if (!T.some(x => x.n)) return "";
+  return `<div class="card"><h3>Which target pays</h3><div class="tps">${T.map((x, i) => `<div><span class="lb">TP${i + 1}</span><b class="num ${cls(x.pl)}">${signed(x.pl)}</b><span class="lb">${x.n ? x.w + " of " + x.n + " won" : "no trades"}</span></div>`).join("")}</div></div>`;
+}
 function pageHome(acc) {
-  const e = acc.engine || {}, cur = acc.currency || "", P = acc.pnl || {}, st = e.strat || {};
-  const pd = (lbl, p, bg, fg) => `<div style="background:${bg}"><span class="lb" style="color:${fg}">${lbl}</span><b class="num ${p ? cls(p.pl) : ""}">${p ? signed(p.pl) : "-"}</b></div>`;
-  const risk = +e.risk || 0, open = +e.openRisk || 0, cap = +e.capTotal || 100;
-  const pos = (acc.positions || []).slice().sort((a, b) => (b.t || 0) - (a.t || 0));
+  const e = acc.engine || {}, cur = acc.currency || "", P = acc.pnl || {};
+  const pd = (lbl, p, n) => `<div style="background:var(--t${n})"><span class="lb" style="color:var(--t${n}f)">${lbl}</span><b class="num ${p ? cls(p.pl) : ""}">${p ? signed(p.pl) : "-"}</b></div>`;
+  const risk = +e.risk || 0, open = +e.openRisk || 0, G = signalGroups(acc), charts = acc.scanner || [];
   return `<div class="stack">
     ${acctSwitch()}
     ${statusCards(acc)}
-    ${e.expired ? `<div class="banner bad"><b>Licence expired${e.expiry ? " on " + esc(e.expiry) : ""}.</b> The EA no longer opens trades. Contact ${SUPPORT} to renew.</div>` : ""}
-    <div class="hero">
-      <span class="lb">Balance</span><div class="bal num">${money(acc.balance, cur)}</div>
-      <div class="row" style="justify-content:space-between"><div><span class="lb">Equity</span><div class="num" style="font-weight:600">${money(acc.equity, cur)}</div></div>
-      <div style="text-align:right"><span class="lb">Floating</span><div class="num ${cls(acc.floating)}" style="font-weight:600">${signed(acc.floating)}</div></div></div>
-    </div>
-    <div class="trio">${pd("Today", P.day, "var(--t1)", "var(--t1f)")}${pd("This week", P.week, "var(--t2)", "var(--t2f)")}${pd("This month", P.month, "var(--t3)", "var(--t3f)")}</div>
-    <div class="engine">
-      <div class="row"><b style="color:var(--gold-2);font-size:16px">Engine</b><span class="sp"></span><span class="pill" style="background:var(--em-2);color:var(--mint)">${esc(e.tf || "2H")} · ${esc(e.ovr || "4H")} override</span></div>
-      ${gauge(risk)}
-      <div class="row" style="justify-content:space-between;margin-bottom:5px"><span class="lb">Total open risk</span><span class="lb num" style="color:var(--gold-2)">${open.toFixed(1)}% of ${cap}%</span></div>
-      <div class="bar"><i style="width:${Math.min(100, open / cap * 100).toFixed(1)}%"></i></div>
+    <div class="money row"><div><span class="lb">Balance</span><div class="bal num">${money(acc.balance, cur)}</div></div><span class="sp"></span>
+      <div style="text-align:right"><span class="lb">Equity</span><div class="num" style="font-weight:600">${money(acc.equity)}</div><span class="num ${cls(acc.floating)}" style="font-weight:600">${signed(acc.floating)}</span></div></div>
+    <div class="trio">${pd("Today", P.day, 1)}${pd("This week", P.week, 2)}${pd("This month", P.month, 3)}</div>
+    ${G.length ? G.map(g => openTrap(acc, g)).join("") : `<div class="card"><h3>No open trap</h3><p class="muted" style="margin-top:4px">${charts.length ? `Watching ${charts.map(x => esc(x.s) + " " + esc(x.tf || "")).join(", ")}. The next trap shows here with its entry, SL and three targets.` : "Waiting for the robot to send its chart."}</p></div>`}
+    ${targetTiles(acc)}
+    <div class="card"><h3>Engine</h3>
+      ${risk ? gauge(risk) : `<p class="muted" style="margin:6px 0">Fixed lot size, set in the EA inputs.</p>`}
+      <div class="row" style="justify-content:space-between;margin-bottom:5px"><span class="lb">Total open risk</span><b class="num" style="font-size:13px">${open.toFixed(1)}%</b></div>
+      <div class="bar"><i style="width:${Math.min(100, open).toFixed(1)}%"></i></div>
       <div style="margin-top:6px">
-        <div class="sw"><span>Phase C Test</span>${tog(st.test !== false)}</div>
-        ${st.sos !== undefined ? `<div class="sw"><span>SOS / SOW</span>${tog(st.sos !== false)}</div>` : ""}
-        <div class="sw"><span>LPS / LPSY</span>${tog(st.lps !== false)}</div>
-        <div class="sw"><span>Phase E</span>${tog(st.e !== false)}</div>
-        ${e.ms !== undefined ? `<div class="sw"><span>Market structure filter</span>${tog(e.ms !== false)}</div>` : ""}
-        <div class="sw"><span>News filter</span>${tog(e.news !== false)}</div>
-        <div class="sw"><span>${e.beR !== undefined ? "Break-even at " + (+e.beR).toFixed(1) + "R" : "Break-even at " + Math.round((e.beFrac || 0.5) * 100) + "% of TP"}</span>${tog(e.be !== false)}</div>
-        <div class="sw"><span>News predictions</span>${tog(e.predict !== false)}</div>
+        ${(e.sw || []).map(x => `<div class="sw"><span>${esc(x[0])}</span>${tog(!!x[1])}</div>`).join("")}
+        <div class="sw"><span>Break-even when TP1 is reached</span>${tog(!!e.be)}</div>
       </div>
-      <div class="row" style="justify-content:space-between;margin-top:6px"><span class="lb">${e.maxPos === 1 ? "One trade per campaign" : "Max positions per pair"}</span><b style="color:var(--gold-2)">${e.maxPos || 2}</b></div>
-      ${e.trade === false ? `<p class="lb" style="margin-top:6px;color:var(--gold-2)">Trading is off in the EA inputs (signals only).</p>` : ""}
-      ${!acc.engine ? `<p class="lb" style="margin-top:6px;color:var(--gold-2)">Update the EA to ${EA} to see these settings.</p>` : ""}
-    </div>
-    <div class="card"><div class="row"><h3>Open trades</h3><span class="sp"></span><span class="pill p-gold">${pos.length}</span></div>
-      ${pos.length ? pos.map(p => `<div class="trade"><div><b>${esc(p.sym)}</b> <span class="pill ${p.side === "buy" ? "p-pos" : "p-neg"}">${p.side === "buy" ? "Buy" : "Sell"}</span><div class="lb">${(+p.vol).toFixed(2)} lot · ${esc(p.strat || "")}</div></div><div style="text-align:right"><b class="num ${cls(p.pl)}">${signed(p.pl)}</b><div class="lb">${p.t ? esc(ago(p.t * 1000)) : ""}</div></div></div>`).join("")
-        : `<p class="muted" style="padding-top:8px">No open trades right now.</p>`}
+      ${e.trade === false ? `<p class="status warn" style="margin-top:8px">Trading is off in the EA inputs (drawings only).</p>` : ""}
     </div>
     <p class="note" style="text-align:center">${esc(acc.login)} · ${esc(acc.server || "")} · synced ${esc(ago((acc.updated || 0) * 1000))}</p>
   </div>`;
 }
 
-/* ---------- Scanner ---------- */
-function pageScanner(acc) {
-  const list = (acc.scanner || []).filter(x => !A.q || x.s.toLowerCase().includes(A.q.toLowerCase()));
-  const all = acc.scanner || [];
-  if (!all.length) return `<div class="stack"><div class="card"><h3>Scanner</h3><p class="muted" style="margin-top:6px">${acc.engine ? "The EA is still loading the pairs." : "Update the EA to " + EA + " to see every pair it scans."}</p></div></div>`;
+/* ---------- Traps: every chart that runs V3.0 ---------- */
+function pageTraps(acc) {
+  const L = acc.scanner || [], tz = tzOf(acc);
+  const lv = (name, p, taken, buy, d) => `<div style="background:var(--${buy ? "neg" : "pos"}-soft)"><span class="lb" style="color:var(--${buy ? "neg" : "pos"})">${name}</span><b class="num">${p == null ? "-" : fx(p, d)}</b><span class="lb">${p == null ? "not found yet" : taken ? "taken" : "waiting"}</span></div>`;
   return `<div class="stack">
-    <div class="row"><h2>Scanner</h2><span class="sp"></span><span class="pill p-pos">${all.length} pairs</span></div>
-    <input class="search" id="q" type="search" placeholder="Find a pair" value="${esc(A.q)}" aria-label="Find a pair">
-    <div class="card" style="padding:6px 12px"><table class="tbl"><thead><tr><th>Pair</th><th class="c">${esc((acc.engine && acc.engine.tf) || "TF")}</th><th class="c">${esc(((acc.engine && acc.engine.ovr) || "HTF").split("+")[0])}</th><th class="r">Open</th></tr></thead><tbody>
-      ${list.map(x => `<tr><td><b>${esc(x.s)}</b>${x.news ? ` <span class="pill p-gold">News</span>` : ""}<div class="lb" style="max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.r === false ? "Loading..." : esc(x.st || "")}</div></td>
-        <td class="c">${phasePill(x.p2, x.o2, x.d2)}</td><td class="c">${phasePill(x.p4, x.o4, x.d4)}</td><td class="r num" style="font-weight:700;color:${x.n ? "var(--gold-txt)" : "var(--dim)"}">${x.n || 0}</td></tr>`).join("")}
-    </tbody></table></div>
-    <p class="note" style="text-align:center">Green = accumulation, coral = distribution, dashed = bias not confirmed yet. The letter is the Wyckoff phase.</p>
+    <div class="row"><h2>Traps</h2><span class="sp"></span><span class="pill p-gold">${L.length} chart${L.length === 1 ? "" : "s"}</span></div>
+    ${!L.length ? `<div class="card"><p class="muted">No chart is sending yet. Attach ${EA} to a chart in MT5.</p></div>` : ""}
+    ${L.map(x => {
+      const g = x.sig, open = (acc.positions || []).filter(p => g && p.sym === x.s && p.sig === g.t);
+      return `<div class="card"><div class="row"><h2>${esc(x.s)}</h2><span class="pill p-gray">${esc(x.tf || "")}</span><span class="sp"></span>${x.px ? `<b class="num" style="font-size:17px">${fx(x.px, x.dg)}</b>` : ""}</div>
+        ${x.r === false ? `<p class="muted" style="margin-top:6px">Loading history...</p>` : x.dg == null ? `<p class="muted" style="margin-top:6px">${esc(x.st || "")}. Update the EA file to see its levels here.</p>` : `<div class="liq">${lv("Buy-side liquidity", x.bsl, x.bslTaken, true, x.dg)}${lv("Sell-side liquidity", x.ssl, x.sslTaken, false, x.dg)}</div>
+        ${g ? `<div class="row" style="margin-top:14px"><h3>Last signal</h3><span class="pill ${g.dir > 0 ? "p-pos" : "p-neg"}">${g.dir > 0 ? "Buy" : "Sell"}</span><span class="sp"></span><span class="lb">${esc(tzStamp(g.t, tz))}</span></div>
+          ${ladder({ dir: g.dir, e: g.e, sl: g.sl, tp: g.tp, px: x.px, dg: x.dg }, tpState(acc, x.s, g.t, open))}` : `<p class="muted" style="margin-top:12px">No trap yet on this chart.</p>`}`}
+      </div>`; }).join("")}
+    <p class="note">A sell trap forms when price goes above buy-side liquidity and closes back under it. A buy trap forms when price goes below sell-side liquidity and closes back above it.</p>
   </div>`;
 }
 
@@ -651,7 +659,7 @@ const IMP = { 3: ["High", "p-neg"], 2: ["Medium", "p-gold"], 1: ["Low", "p-gray"
 const fmtV = (v, u) => v == null ? "-" : (+v).toLocaleString("en-US", { maximumFractionDigits: 3 }) + (u || "");
 function callBox(n, tz, lead) {
   const p = n.pr, now = Date.now(), t = n.t * 1000;
-  if (!p) return n.imp >= 3 ? `<div class="call wait"><span class="lb" style="color:inherit">Prediction</span><b style="font-size:15px">At ${tzTime(n.t - lead / 1000, tz)} ${tzLbl(tz)}</b></div>` : "";
+  if (!p) return "";
   const hit = p.hit === 1 ? `<span class="pill p-pos">Right</span>` : p.hit === 0 ? `<span class="pill p-neg">Wrong</span>` : "";
   return `<div class="call ${p.side === "BUY" ? "buy" : "sell"}"><span style="font-size:12px;opacity:.85">${p.fin ? "Prediction" : "Draft · final " + tzTime(n.t - lead / 1000, tz)}</span><b>${esc(p.sym)} ${esc(p.side)}</b>
       <span style="font-size:12px;opacity:.9">${p.conf >= 0 ? `Right ${p.conf}% of ${p.n} past releases` : "Not enough history yet"}</span></div>
@@ -676,18 +684,17 @@ function pageNews(acc) {
   const pn = +e.predN || 0, ph = +e.predHit || 0;
   return `<div class="stack">${tabs}
     ${pn ? `<div class="card row"><div><span class="lb">Prediction record</span><div style="font-weight:700;font-size:18px">${ph} right of ${pn}</div></div><span class="sp"></span><span class="pill ${ph / pn >= 0.5 ? "p-pos" : "p-neg"}" style="font-size:14px">${Math.round(ph / pn * 100)}%</span></div>` : ""}
-    <div class="row"><h3>Next 12 hours</h3><span class="sp"></span><span class="pill p-em">Prediction ${e.predMin || 10} min before</span></div>
+    <div class="row"><h3>Next 12 hours</h3><span class="sp"></span>${soon.some(n => n.pr) ? `<span class="pill p-em">Prediction ${e.predMin || 10} min before</span>` : ""}</div>
     ${soon.length ? soon.map(n => `<div class="card" style="${n.pr ? "" : "border-color:var(--line-2)"}">
         <div class="row"><span class="pill ${IMP[n.imp][1]}">${IMP[n.imp][0]} · ${esc(n.cur)}</span><span class="sp"></span><span class="lb num">${tzTime(n.t, tz)} ${tzLbl(tz)} · in ${left(n.t * 1000 - now)}</span></div>
         <h3 style="margin-top:8px">${esc(n.name)}</h3>
         <div class="figs"><div><span class="lb">Forecast</span><b class="num">${fmtV(n.fc, n.u)}</b></div><div><span class="lb">Previous</span><b class="num">${fmtV(n.prev, n.u)}</b></div><div><span class="lb">Actual</span><b class="num">${fmtV(n.act, n.u)}</b></div></div>
         ${callBox(n, tz, lead)}
-        ${n.filt ? `<p class="lb" style="margin-top:8px">The EA pauses new USD trades 30 min before and after this release.</p>` : ""}
       </div>`).join("") : `<div class="card"><p class="muted">No high-impact release in the next 12 hours.</p></div>`}
     ${up.length ? `<h3>Coming up</h3><div class="card" style="padding:4px 14px">${byDay(up.slice(0, 60)).map(([d, l]) => `<p class="day" style="margin-top:10px">${esc(d)}</p>${l.map(n => newsRow(n, tz)).join("")}`).join("")}</div>` : ""}
     ${past.length ? `<h3>Released</h3><div class="card" style="padding:4px 14px">${past.map(n => newsRow(n, tz)).join("")}</div>` : ""}
-    ${!all.length ? `<div class="card"><p class="muted">${acc.engine ? "The EA has not sent the calendar yet." : "Update the EA to " + EA + " to get the full calendar."}</p></div>` : ""}
-    <p class="note">The calendar comes from MT5 through the EA, so it never runs out. Predictions are a lean from the forecast and past releases, not a sure thing.</p>
+    ${!all.length ? `<div class="card"><p class="muted">${acc.engine ? "The EA has not sent the calendar yet." : "Waiting for the EA."}</p></div>` : ""}
+    <p class="note">The calendar comes from MT5 through the EA, so it never runs out. DarkEngine V3.0 does not stop trading around news.</p>
   </div>`;
 }
 
@@ -734,7 +741,7 @@ function worldList() {
 /* ---------- Alerts ---------- */
 const AIC = {
   open: ["var(--pos-soft)", "var(--pos)", '<path d="M7 17L17 7M9 7h8v8"/>'], close: ["var(--pos-soft)", "var(--pos)", '<path d="M5 12l5 5L20 7"/>'],
-  loss: ["var(--neg-soft)", "var(--neg)", '<path d="M7 7l10 10M17 9v8H9"/>'], be: ["var(--gold-soft)", "var(--gold-txt)", '<path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/>'],
+  loss: ["var(--neg-soft)", "var(--neg)", '<path d="M7 7l10 10M17 9v8H9"/>'], be: ["var(--tint)", "var(--ink)", '<path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/>'],
   skip: ["var(--gray-soft)", "var(--gray)", '<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>'], pred: ["var(--blue-soft)", "var(--blue)", '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>'],
   lic: ["var(--neg-soft)", "var(--neg)", '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'],
   rej: ["var(--neg-soft)", "var(--neg)", '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>'],
@@ -758,15 +765,21 @@ function pageAlerts(acc) {
       <p class="note">Rejected trades, connection changes, skipped signals and trades from the EA. MT5 keeps the full log in its Experts tab.</p></div>`;
   }
   const list = [];
-  for (const ev of evs) if (["open", "be", "pred", "rej", "disc", "algo", "conn", "lic"].includes(ev.k)) list.push({ t: ev.t, k: ev.k, title: ev.txt, sub: "" });
-  const evOpen = new Set(evs.filter(e => e.k === "open").map(e => e.sym));
-  for (const p of acc.positions || []) if (!evOpen.has(p.sym) && p.t) list.push({ t: p.t, k: "open", title: `${p.side === "buy" ? "Buy" : "Sell"} ${p.sym} · ${p.strat || ""}`, sub: `${(+p.vol).toFixed(2)} lot at ${p.open}` });
-  for (const d of (acc.deals || []).slice(0, 30)) list.push({ t: d.t, k: d.pl >= 0 ? "close" : "loss", title: `Closed ${d.sym} ${signed(d.pl)}`, sub: `${d.side === "buy" ? "Buy" : "Sell"} · ${d.strat || ""} · ${(HOW[d.how] || ["", ""])[0]}` });
+  for (const ev of evs) if (["open", "be", "pred", "rej", "disc", "algo", "conn", "lic"].includes(ev.k)) if (ev.k !== "open") list.push({ t: ev.t, k: ev.k, title: ev.txt, sub: "" });
+  // the three opens of one signal become one alert
+  const opens = [];
+  for (const ev of evs.filter(x => x.k === "open")) { const g = opens.find(o => o.sym === ev.sym && Math.abs(o.t - ev.t) < 20); if (g) g.l.push(ev.txt); else opens.push({ t: ev.t, sym: ev.sym, l: [ev.txt] }); }
+  for (const o of opens) { const m = /^(Buy|Sell) .* - Trap TP\d (\S+) - ([\d.]+) lot - risk ([\d.]+%)/.exec(o.l[0]) || [], tp = o.l.map(x => (/TP\d/.exec(x) || [""])[0]).sort().join(", "); list.push({ t: o.t, k: "open", title: `${m[1] || "Trade"} trap on ${o.sym} ${m[2] || ""}`, sub: m[3] ? `${tp} · ${m[3]} lot and ${m[4]} risk each` : tp }); }
+  // closes of one signal with the same result become one alert
+  for (const g of groupSignals(acc.deals)) for (const how of new Set(g.list.map(d => d.how))) {
+    const l = g.list.filter(d => d.how === how), pl = l.reduce((a, d) => a + d.pl, 0), tp = l.map(d => "TP" + d.tpn).join(", ");
+    list.push({ t: Math.max(...l.map(d => d.t)), k: pl >= 0 ? "close" : "loss", title: `${g.sym} ${signed(pl)}`, sub: how === "tp" ? `${tp} reached` : `${tp} closed: ${{ sl: "stop loss", be: "break-even", manual: "by you", stopout: "stop out", ea: "by the robot" }[how] || how}` });
+  }
   const cut = Date.now() / 1000 - 7 * 86400, shown = list.filter(x => x.t >= cut).sort((a, b) => b.t - a.t).slice(0, 40);
   return `<div class="stack">${tabs}
     ${shown.length ? shown.map(x => { const ic = AIC[x.k] || AIC.skip; return `<div class="card al"><span class="ic" style="background:${ic[0]};color:${ic[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[2]}</svg></span>
       <div style="min-width:0"><b style="font-size:14.5px">${esc(x.title)}</b><div class="lb">${x.sub ? esc(x.sub) + " · " : ""}${esc(tzStamp(x.t, tz))} ${tzLbl(tz)}</div></div></div>`; }).join("")
-      : `<div class="card"><p class="muted">No alerts in the last 7 days. New trades, break-even moves, rejected trades, connection problems and news predictions show here.</p></div>`}
+      : `<div class="card"><p class="muted">No alerts in the last 7 days. New traps, targets reached, stop losses, rejected trades and connection problems show here.</p></div>`}
     <button class="btn ghost" id="btn-settings">Alert settings</button>
   </div>`;
 }
@@ -787,7 +800,8 @@ function pageHistory(acc) {
     <div class="histcard row"><div><span class="lb">${I.label[0]} · closed P/L</span><div class="num" style="font-size:22px;font-weight:700">${c ? signed(c.pl) : "-"}</div></div><span class="sp"></span>
       <div style="text-align:right"><span class="lb">Win rate</span><div style="font-weight:700">${win(c)}</div><span class="lb">${c ? c.n : 0} trades</span></div></div>
     <div class="card row"><div><span class="lb">${I.label[1]}${p ? " · " + esc(I.name(p)) : ""}</span><div class="num ${cls(p && p.pl)}" style="font-weight:700;font-size:17px">${p ? signed(p.pl) : "Not recorded yet"}</div></div><span class="sp"></span><span class="lb">${p ? p.n + " trades · " + win(p) : ""}</span></div>
-    <div class="card" style="padding:4px 14px">${I.deals.length ? I.deals.map(d => `<div class="trade"><div><b>${esc(d.sym)} ${d.side === "buy" ? "buy" : "sell"}</b><div class="lb">${esc(d.strat || "")} · <span class="pill ${(HOW[d.how] || ["", "p-gray"])[1]}" style="padding:1px 7px">${(HOW[d.how] || ["Closed"])[0]}</span> · ${esc(tzStamp(d.t, tzOf(acc)))}</div></div><b class="num ${cls(d.pl)}">${signed(d.pl)}</b></div>`).join("")
+    ${targetTiles(acc)}
+    <div class="card" style="padding:4px 14px">${I.deals.length ? groupSignals(I.deals).map(g => `<div class="trade"><div><b>${esc(g.sym)} ${g.side === "buy" ? "buy" : "sell"} trap</b><div class="row" style="gap:5px;margin-top:5px;flex-wrap:wrap">${g.list.map(d => `<span class="pill ${d.pl >= 0 ? "p-pos" : "p-neg"}">TP${d.tpn || ""} ${signed(d.pl)}</span>`).join("")}</div><div class="lb" style="margin-top:4px">${esc(tzStamp(g.t, tzOf(acc)))}</div></div><b class="num ${cls(g.pl)}">${signed(g.pl)}</b></div>`).join("")
       : `<p class="muted" style="padding:10px 0">No closed trades in this period.</p>`}</div>
     <button class="btn gold wide" id="btn-pdf" ${A.pdfBusy ? "disabled" : ""}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg>${A.pdfBusy ? "Building the report..." : "Download PDF report"}</button>
   </div>`;
@@ -806,23 +820,28 @@ async function makePdf() {
   try {
     await ensurePdf();
     const doc = new window.jspdf.jsPDF({ unit: "pt", format: "a4" }), W = doc.internal.pageSize.getWidth(), cur = acc.currency || "", tz = tzOf(acc), P = acc.pnl, e = acc.engine || {};
-    doc.setFillColor(4, 52, 44); doc.rect(0, 0, W, 90, "F"); doc.setFillColor(239, 159, 39); doc.rect(0, 90, W, 4, "F");
-    doc.setTextColor(250, 199, 117); doc.setFont("helvetica", "bold"); doc.setFontSize(22); doc.text("DarkEngine", 40, 46);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(225, 245, 238);
-    doc.text(asc(`${EA} report  |  ${e.tf || "2H"} setups, ${e.ovr || "4H"} override`), 40, 66);
+    doc.setFillColor(255, 201, 40); doc.rect(0, 0, W, 90, "F"); doc.setFillColor(31, 95, 224); doc.rect(0, 90, W, 4, "F");
+    doc.setTextColor(43, 35, 20); doc.setFont("helvetica", "bold"); doc.setFontSize(22); doc.text("DarkEngine", 40, 46);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(43, 35, 20);
+    doc.text(asc(`${EA} report  |  liquidity traps, 3 targets per signal`), 40, 66);
     doc.text(asc(tzStamp(Math.floor(Date.now() / 1000), tz) + " " + tzLbl(tz)), W - 40, 46, { align: "right" });
     doc.text(asc(`${acc.login}  |  ${acc.server || ""}`), W - 40, 66, { align: "right" });
-    const head = { fillColor: [4, 52, 44], textColor: [250, 199, 117], fontStyle: "bold" }, st = { fontSize: 9.5, cellPadding: 5 }, mg = { left: 40, right: 40 };
+    const head = { fillColor: [31, 95, 224], textColor: [255, 255, 255], fontStyle: "bold" }, st = { fontSize: 9.5, cellPadding: 5 }, mg = { left: 40, right: 40 };
     const color = d => { if (d.section === "body" && typeof d.cell.raw === "string" && /^[+-]\$?\d/.test(d.cell.raw)) d.cell.styles.textColor = d.cell.raw.startsWith("-") ? [181, 72, 42] : [15, 110, 86]; };
-    doc.autoTable({ startY: 112, theme: "grid", styles: st, headStyles: head, margin: mg, head: [["Balance", "Equity", "Floating", "Risk / position", "Open risk", "Max / pair"]],
-      body: [[asc(money(acc.balance || 0, cur)), asc(money(acc.equity || 0, cur)), asc(signed(acc.floating || 0)), (e.risk || "-") + "%", (+e.openRisk || 0).toFixed(1) + "%", String(e.maxPos || "-")]], didParseCell: color });
+    doc.autoTable({ startY: 112, theme: "grid", styles: st, headStyles: head, margin: mg, head: [["Balance", "Equity", "Floating", "Risk / position", "Open risk"]],
+      body: [[asc(money(acc.balance || 0, cur)), asc(money(acc.equity || 0, cur)), asc(signed(acc.floating || 0)), (e.risk || "-") + "%", (+e.openRisk || 0).toFixed(1) + "%"]], didParseCell: color });
     let y = doc.lastAutoTable.finalY + 24;
-    const sect = (t, yy) => { doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.setTextColor(4, 52, 44); doc.text(t, 40, yy); };
+    const sect = (t, yy) => { doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.setTextColor(43, 35, 20); doc.text(t, 40, yy); };
     if (P) {
       sect(`Period results (day closes ${String(P.closeHour ?? 23).padStart(2, "0")}:00 ${tzLbl(tz)})`, y);
       const row = (n, p, kind) => p ? [n, asc(kind === "day" ? dayName(p.key) : kind === "week" ? weekName(p.key) : monthName(p.key)), String(p.n), p.n ? Math.round(p.w / p.n * 100) + "%" : "-", asc(signed(p.pl))] : [n, "Not recorded yet", "", "", ""];
       doc.autoTable({ startY: y + 8, theme: "striped", styles: st, headStyles: head, margin: mg, head: [["Period", "Dates", "Trades", "Won", `P/L ${cur}`]], didParseCell: color,
         body: [row("Today", P.day, "day"), row("Yesterday", P.prevDay, "day"), row("This week", P.week, "week"), row("Last week", P.prevWeek, "week"), row("This month", P.month, "month"), row("Last month", P.prevMonth, "month")] });
+      y = doc.lastAutoTable.finalY + 24;
+    }
+    if ((acc.tps || []).some(x => x.n)) {
+      sect("Results by target", y);
+      doc.autoTable({ startY: y + 8, theme: "striped", styles: st, headStyles: head, margin: mg, head: [["Target", "Trades", "Won", `P/L ${cur}`]], didParseCell: color, body: acc.tps.map((x, i) => ["TP" + (i + 1), String(x.n), x.n ? Math.round(x.w / x.n * 100) + "%" : "-", asc(signed(x.pl))]) });
       y = doc.lastAutoTable.finalY + 24;
     }
     const ds = Object.entries(acc.days || {}).map(([d, v]) => ({ d, ...v })).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 40);
@@ -867,10 +886,9 @@ function renderMenu() {
     m.innerHTML = `<div style="padding:8px 10px"><b>Alert settings</b><p class="note" style="margin-top:4px">${esc(permTxt)}</p></div>
       ${isNative() && NOTIF.perm !== "granted" && NOTIF.perm !== "denied" ? `<button class="btn" id="btn-perm" style="margin:0 10px 6px">Allow notifications</button>` : ""}
       <div style="padding:0 10px">
-        <label class="switch"><span><b>New trades</b><div class="note">When the engine opens a trade.</div></span><input type="checkbox" data-pref="trades" ${p.trades ? "checked" : ""}></label>
-        <label class="switch"><span><b>News predictions</b><div class="note">BUY / SELL call 10 min before high-impact news.</div></span><input type="checkbox" data-pref="preds" ${p.preds ? "checked" : ""}></label>
+        <label class="switch"><span><b>New trades</b><div class="note">One alert per trap, with entry, SL and all targets.</div></span><input type="checkbox" data-pref="trades" ${p.trades ? "checked" : ""}></label>
+        <label class="switch"><span><b>News predictions</b><div class="note">Only while your older DarkEngine is still running.</div></span><input type="checkbox" data-pref="preds" ${p.preds ? "checked" : ""}></label>
         <label class="switch"><span><b>Problems</b><div class="note">Rejected trades, disconnects, Algo Trading off, EA offline.</div></span><input type="checkbox" data-pref="errors" ${p.errors ? "checked" : ""}></label>
-        <label class="switch"><span><b>News pause reminders</b><div class="note">NFP, CPI, PPI, FOMC without a prediction.</div></span><input type="checkbox" data-pref="news" ${p.news ? "checked" : ""}></label>
       </div>
       <button class="btn ghost" id="btn-test" style="margin:8px 10px">Send a test alert</button>
       <p class="note" style="padding:0 10px 8px">With the app closed, Android checks about every 15 minutes, and the prediction is scheduled for 10 minutes before the release. For reliable alerts set Battery for DarkEngine to <b>Unrestricted</b>.</p>
@@ -878,9 +896,9 @@ function renderMenu() {
     return;
   }
   if (A.menu === "colours") {
-    const cur = store.get("theme2", "aurora");
+    const cur = themeId();
     m.innerHTML = `<div style="padding:8px 10px"><b>Colours</b><p class="note" style="margin-top:4px">Automatic gives the app new colours every time you open it or sign in. Pick a theme to keep it fixed. Profit stays green and loss stays red.</p></div>
-      <div class="swatches"><button class="swatch" data-theme="auto" aria-pressed="${autoTheme()}">${THEMES.slice(0, 4).map(t => `<i style="background:${t[2][1]};border:1px solid rgba(0,0,0,.1)"></i>`).join("")}<span style="margin-left:4px;font-weight:600">Automatic (changes every login)</span></button>${THEMES.map(([id, name, c]) => `<button class="swatch" data-theme="${id}" aria-pressed="${!autoTheme() && cur === id}">${c.map(x => `<i style="background:${x};border:1px solid rgba(0,0,0,.1)"></i>`).join("")}<span style="margin-left:4px;font-weight:600">${esc(name)}</span></button>`).join("")}</div>
+      <div class="swatches"><button class="swatch" data-theme="auto" aria-pressed="${autoTheme()}">${THEMES.map(t => `<i style="background:${t[2][1]};border:1px solid rgba(0,0,0,.1)"></i>`).join("")}<span style="margin-left:4px;font-weight:600">Automatic (changes every login)</span></button>${THEMES.map(([id, name, c]) => `<button class="swatch" data-theme="${id}" aria-pressed="${!autoTheme() && cur === id}">${c.map(x => `<i style="background:${x};border:1px solid rgba(0,0,0,.1)"></i>`).join("")}<span style="margin-left:4px;font-weight:600">${esc(name)}</span></button>`).join("")}</div>
       <button class="mi" id="mi-back">← Back</button>`;
     return;
   }
@@ -929,7 +947,7 @@ function render() {
   const keep = document.activeElement && document.activeElement.id === "q" ? document.activeElement.selectionStart : null;
   if (A.page === "news") v.innerHTML = pageNews(acc);
   else if (!acc) v.innerHTML = emptyState();
-  else if (A.page === "scanner") v.innerHTML = pageScanner(acc);
+  else if (A.page === "traps") v.innerHTML = pageTraps(acc);
   else if (A.page === "alerts") v.innerHTML = pageAlerts(acc);
   else if (A.page === "history") v.innerHTML = pageHistory(acc);
   else v.innerHTML = pageHome(acc);
@@ -976,7 +994,7 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => { const t = e.target; if (t.dataset && t.dataset.pref) setPref(t.dataset.pref, t.checked); });
 
 function boot() {
-  if (autoTheme()) nextTheme(); else applyTheme(store.get("theme2", "aurora"));
+  if (autoTheme()) nextTheme(); else applyTheme(themeId());
   $("logo").innerHTML = LOGO;
   if (A.user && A.user.uid === "sample") A.user = null;
   render();

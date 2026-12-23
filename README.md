@@ -1,22 +1,22 @@
 # DarkEngine for Android
 
-The phone app for the **DarkEngine V2.0** MT5 robot (Wyckoff, 2H setups with the 4H override).
+The phone app for the **DarkEngine V3.0** MT5 robot (liquidity traps, 3 targets per signal).
 
 Five pages:
-- **Home**: balance, equity, floating, today / week / month, the engine (risk gauge, total open risk, strategy switches, max positions per pair) and open trades.
-- **Scanner**: every pair the EA scans, with its 2H and 4H Wyckoff phase and open positions.
-- **News**: the full economic calendar from MT5 (never runs out), BUY / SELL predictions 10 minutes before high-impact releases with their right/wrong record, and world news.
-- **Alerts**: trades opened, break-even moves, skipped trades (risk caps), predictions, closed trades.
-- **History**: day / week / month results, closed trades and the PDF report.
+- **Home**: balance, today / week / month, the live trap with entry, SL, TP1, TP2, TP3 and the current price, results per target, risk gauge and switches.
+- **Traps**: every chart that runs V3.0, with its buy-side and sell-side liquidity and its last signal.
+- **News**: the economic calendar from MT5 and world news.
+- **Alerts**: one alert per trap, targets reached, stop losses, rejected trades and connection problems.
+- **History**: day / week / month, results per target, closed traps and the PDF report.
 
-Every push to `main` builds a new APK. Open the **Actions** tab, click the latest green run, and download **DarkEngine-APK** from the Artifacts section.
+Every push to `main` builds a new APK. Open **Releases**, then **DarkEngine app (latest)**, and download **DarkEngine.apk**.
 
 ## How it gets data
-The DarkEngine V2.0 EA sends each account's results, calendar, predictions and scanner to the app's Firebase database. Type the app email and password in the EA inputs.
+The DarkEngine V3.0 EA sends its account to the app's Firebase database. Type the app email and password in the EA inputs. Accounts of older DarkEngine versions are not shown; only their news predictions are used while they run.
 
 ## Alerts
 - With the app open, alerts arrive within seconds.
-- With the app closed, `www/runners/background.js` runs about every 15 minutes (Android's minimum). Predictions are scheduled for 10 minutes before each release.
+- With the app closed, `www/runners/background.js` runs about every 15 minutes (Android's minimum).
 - Set Battery for DarkEngine to **Unrestricted** for the most reliable alerts.
 
 Support: chokalamiles@gmail.com
